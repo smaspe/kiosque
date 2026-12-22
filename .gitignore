@@ -1,0 +1,17 @@
+# Installed packages
+node_modules/
+
+# Local state of wrangler
+.wrangler/
+
+# Local secrets
+.dev.vars*
+.env*
+
+# Personal settings of Claude Code, and its worktrees
+.claude/settings.local.json
+.claude/worktrees/
+
+# Logs and system files
+*.log
+.DS_Store
