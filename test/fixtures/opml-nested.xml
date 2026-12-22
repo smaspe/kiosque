@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+  <head>
+    <title>Example subscriptions</title>
+  </head>
+  <body>
+    <outline text="News">
+      <outline type="rss" text="The Example Local" xmlUrl="https://feeds.example.org/local"/>
+      <outline text="France">
+        <outline type="rss" text="exempleinfo - Les Titres" xmlUrl="https://www.example.org/titres.rss"/>
+        <outline text="Régions">
+          <outline text="Empty folder"/>
+          <outline type="rss" text="Exemple Ouest" xmlUrl="https://www.example.org/ouest.rss"/>
+        </outline>
+      </outline>
+    </outline>
+    <outline text="Tech">
+      <outline text="Hardware">
+        <outline type="rss" text="Example Technica" xmlUrl="https://example.org/technica/feed" category="/Science/Gadgets,reading"/>
+      </outline>
+    </outline>
+    <outline type="rss" text="The Example Journal" xmlUrl="https://example.org/journal/atom.xml" category="/Travel"/>
+  </body>
+</opml>

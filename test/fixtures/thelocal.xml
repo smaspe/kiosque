@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<rss version="2.0" xmlns:atom='http://www.w3.org/2005/Atom'>
+<channel>
+    <atom:link href="https://feeds.example.org/rss/de" rel="self" type="application/rss+xml"/>
+    <title>The Example Local</title>
+    <link>https://feeds.example.org/</link>
+    <description>Invented news and views in English</description>
+    <language>en-us</language>
+    <managingEditor>news@example.org (Example)</managingEditor>
+    <webMaster>webmaster@example.org (Example)</webMaster>
+    <generator>Example RSS Feed</generator>
+
+        <item>
+        <title>
+            Town council votes to repaint the harbour lighthouse
+        </title>
+        <description>
+            The council of an invented town chose a new colour for its lighthouse after a long debate.
+        </description>
+        <link>
+            https://www.example.org/20261217/town-council-votes-to-repaint-the-harbour-lighthouse
+        </link>
+        <pubDate>Thu, 17 Dec 2026 13:44:42 +0100</pubDate>
+        <enclosure url="https://assets.example.org/cdn-cgi/plain/https://api.example.org/wp-content/uploads/2026/12/lighthouse.jpg@webp" length="500" type="image/jpg"/>
+        <guid isPermaLink="false">town-council-votes-to-repaint-the-harbour-lighthouse</guid>
+    </item>
+        <item>
+        <title>
+            Five invented words for the first snow of the year
+        </title>
+        <description>
+            A short list of words that nobody uses, for readers who like the winter.
+        </description>
+        <link>
+            https://www.example.org/20261216/five-invented-words-for-the-first-snow-of-the-year
+        </link>
+        <pubDate>Wed, 16 Dec 2026 08:05:00 +0100</pubDate>
+        <enclosure url="https://assets.example.org/cdn-cgi/plain/https://api.example.org/wp-content/uploads/2026/12/snow.jpg@webp" length="500" type="image/jpg"/>
+        <guid isPermaLink="false">five-invented-words-for-the-first-snow-of-the-year</guid>
+    </item>
+    </channel>
+</rss>

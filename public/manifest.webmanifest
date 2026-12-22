@@ -1,0 +1,13 @@
+{
+  "name": "Kiosque",
+  "short_name": "Kiosque",
+  "description": "A feed reader that stores the full text and the images of each article, so that the article opens without a network.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5f2ea",
+  "theme_color": "#f5f2ea",
+  "icons": [
+    { "src": "icon.svg", "type": "image/svg+xml", "sizes": "any", "purpose": "any maskable" }
+  ]
+}

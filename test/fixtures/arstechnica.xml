@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:slash="http://purl.org/rss/1.0/modules/slash/" xmlns:media="http://search.yahoo.com/mrss/" >
+    <channel>
+        <title>Example Technica</title>
+        <atom:link href="https://example.org/feed/" rel="self" type="application/rss+xml" />
+        <link>https://example.org</link>
+        <description>Invented news for the technologist.</description>
+        <lastBuildDate>Thu, 17 Dec 2026 00:03:11 +0000</lastBuildDate>
+        <language>en-US</language>
+        <sy:updatePeriod>
+            hourly        </sy:updatePeriod>
+        <sy:updateFrequency>
+            1        </sy:updateFrequency>
+
+<image>
+	<url>https://cdn.example.org/wp-content/uploads/2016/10/cropped-logo-512_480-60x60.png</url>
+	<title>Example Technica</title>
+	<link>https://example.org</link>
+	<width>32</width>
+	<height>32</height>
+</image>
+            <item>
+                <title>Startup builds a &quot;quiet&quot; keyboard for libraries</title>
+                <link>https://example.org/gadgets/2026/12/startup-builds-a-quiet-keyboard-for-libraries/</link>
+
+                <dc:creator>
+                    <![CDATA[An Example Author, Example.org]]>
+                </dc:creator>
+                <pubDate>Thu, 17 Dec 2026 13:00:01 +0000</pubDate>
+                		<category><![CDATA[Gadgets]]></category>
+		<category><![CDATA[keyboards]]></category>
+                <guid isPermaLink="true">https://example.org/gadgets/2026/12/startup-builds-a-quiet-keyboard-for-libraries/</guid>
+
+                                    <description>
+                        <![CDATA[An invented company makes a keyboard that nobody can hear.]]>
+                    </description>
+                                                                <content:encoded>
+                            <![CDATA[<p><span class="body lead-in-text">For people who type</span> in <a class="text link" href="https://example.org/story/libraries/">a library</a>, every key is a small noise.</p>
+<p class="paywall">An invented startup wants to change that with foam & felt.</p><p><a href="https://example.org/gadgets/2026/12/startup-builds-a-quiet-keyboard-for-libraries/">Read full article</a></p>
+<p><a href="https://example.org/gadgets/2026/12/startup-builds-a-quiet-keyboard-for-libraries/#comments">Comments</a></p>
+]]>
+                        </content:encoded>
+
+
+
+                <media:content url="https://cdn.example.org/wp-content/uploads/2026/12/keyboard-1152x648.jpg" type="image/jpeg" medium="image" width="1152" height="648">
+<media:thumbnail url="https://cdn.example.org/wp-content/uploads/2026/12/keyboard-500x500.jpg" width="500" height="500" />
+<media:credit> An Example Agency</media:credit></media:content>
+            </item>
+            <item>
+                <title>Lawmakers ask for &quot;Operation Example&quot; against an invented pest</title>
+                <link>https://example.org/science/2026/12/lawmakers-ask-for-operation-example-against-an-invented-pest/</link>
+                                    <comments>https://example.org/science/2026/12/lawmakers-ask-for-operation-example-against-an-invented-pest/#comments</comments>
+
+                <dc:creator>
+                    <![CDATA[Another Example Author]]>
+                </dc:creator>
+                <pubDate>Tue, 15 Dec 2026 19:44:38 +0000</pubDate>
+                		<category><![CDATA[Science]]></category>
+		<category><![CDATA[pests]]></category>
+                <guid isPermaLink="true">https://example.org/science/2026/12/lawmakers-ask-for-operation-example-against-an-invented-pest/</guid>
+
+                                    <description>
+                        <![CDATA[The number of invented cases is three times higher than last year.]]>
+                    </description>
+                                                                <content:encoded>
+                            <![CDATA[<p>Cases of an invented pest are up, and the lawmakers of an invented state want help.</p>
+<p><a href="https://example.org/science/2026/12/lawmakers-ask-for-operation-example-against-an-invented-pest/">Read full article</a></p>
+<p><a href="https://example.org/science/2026/12/lawmakers-ask-for-operation-example-against-an-invented-pest/#comments">Comments</a></p>
+]]>
+                        </content:encoded>
+
+                                    <slash:comments>165</slash:comments>
+
+
+                <media:content url="https://cdn.example.org/wp-content/uploads/2025/05/pest-two-larvae.png" type="image/png" medium="image">
+<media:thumbnail url="https://cdn.example.org/wp-content/uploads/2025/05/pest-two-larvae-500x372.png" width="500" height="372" />
+<media:credit>Example Agency</media:credit><media:text>Two larvae of an invented pest </media:text></media:content>
+            </item>
+    </channel>
+</rss>

@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<opml version="1.1">
+  <head>
+    <title>Example export</title>
+  </head>
+  <body>
+    <outline text="News">
+      <outline type="rss" text="The Example Local" xmlUrl="https://feeds.example.org/local" htmlUrl="https://www.example.org/local/"/>
+      <outline type="rss" text="World news | The Example" xmlUrl="https://www.example.org/world/rss"/>
+    </outline>
+    <outline title="Actualités &amp; société">
+      <outline type="rss" title="exempleinfo - Les Titres" xmlUrl="https://www.example.org/titres.rss"/>
+    </outline>
+    <outline text="Empty folder"/>
+    <outline type="rss" text="Example Technica" xmlUrl="https://example.org/technica/feed"/>
+  </body>
+</opml>

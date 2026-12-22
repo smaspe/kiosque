@@ -1,0 +1,125 @@
+<!-- The feeds screen. It reads the store `app`: the categories with their feeds. The user makes,
+ renames and deletes a category here, and opens the add-feed screen. A feed opens the screen of
+ that feed. The browser's own dialogs ask for a name and for a confirmation. The store refuses
+ an empty name, and a dialog that the user cancels gives an empty name. -->
+<header class="header">
+  <a class="back" href="#/settings">
+    <svg
+      aria-hidden="true"
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M15 5l-7 7 7 7" />
+    </svg>
+    Settings
+  </a>
+  <div class="heading">
+    <h1>Feeds</h1>
+    <button
+      class="outline-button"
+      type="button"
+      @click="$store.app.addCategory(prompt('Name of the new category') ?? '')"
+    >
+      <svg
+        aria-hidden="true"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+      >
+        <path d="M12 5v14M5 12h14" />
+      </svg>
+      New category
+    </button>
+  </div>
+  <div class="double-rule"></div>
+</header>
+
+<!-- A group is a category with its feeds. The feeds without a category are the last group. That
+ group does not have any action, and the screen shows it only when it has a feed. -->
+<main class="content">
+  <a class="row" href="#/feeds/add">
+    <span class="name">Add a feed</span>
+    <svg
+      aria-hidden="true"
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+    >
+      <path d="M12 5v14M5 12h14" />
+    </svg>
+  </a>
+
+  <!-- The name of a category is the text of the user, and the name of a feed is the text of
+   another site, so the page shows them as text. -->
+  <template x-for="group in $store.app.home.groups" :key="group.id ?? 'uncategorised'">
+    <div>
+      <div class="category">
+        <h2 class="label" x-text="group.id === null ? 'Uncategorised' : group.name"></h2>
+        <template x-if="group.id !== null">
+          <button
+            type="button"
+            @click="
+              $store.app.renameCategory(
+                group.id,
+                prompt('New name of the category', group.name) ?? '',
+              )
+            "
+          >
+            Rename
+          </button>
+        </template>
+        <template x-if="group.id !== null">
+          <button
+            type="button"
+            @click="
+              confirm(`Delete the category “${group.name}”? Its feeds become uncategorised.`) &&
+              $store.app.deleteCategory(group.id)
+            "
+          >
+            Delete
+          </button>
+        </template>
+      </div>
+
+      <template x-for="feed in group.feeds" :key="feed.id">
+        <a class="row" :href="`#/feeds/${feed.id}`">
+          <!-- The logo is the image of another site, so the page requests it at the relay. -->
+          <template x-if="feed.logo">
+            <img class="logo" :src="$store.app.relayAddress(feed.logo)" alt="" />
+          </template>
+          <template x-if="!feed.logo">
+            <span class="logo" aria-hidden="true" x-text="$store.app.initialsOf(feed.title)"></span>
+          </template>
+          <span class="name" x-text="feed.title"></span>
+          <svg
+            aria-hidden="true"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M9 5l7 7-7 7" />
+          </svg>
+        </a>
+      </template>
+    </div>
+  </template>
+</main>

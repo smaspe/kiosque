@@ -1,0 +1,53 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Articles.dc.html": { "h": 844, "is_interactive": true, "title": "Article list", "w": 390, "x": 470, "y": 0 },
+    "ArticlesDark.dc.html": { "h": 844, "is_interactive": true, "title": "Article list, dark", "w": 390, "x": 940, "y": 0 },
+    "Main.dc.html": { "h": 844, "is_interactive": true, "title": "Home", "w": 390, "x": 0, "y": 0 },
+    "Reader.dc.html": { "h": 1560, "is_interactive": true, "title": "Reader", "w": 390, "x": 1410, "y": 0 },
+    "Settings.dc.html": { "h": 844, "is_interactive": true, "title": "Settings", "w": 390, "x": 1880, "y": 0 },
+    "AddFeed.dc.html": { "h": 844, "is_interactive": true, "title": "Add a feed", "w": 390, "x": 0, "y": 2000 },
+    "AddFeedFound.dc.html": { "h": 844, "is_interactive": true, "title": "Add a feed, feed found", "w": 390, "x": 470, "y": 2000 },
+    "AddFeedError.dc.html": { "h": 844, "is_interactive": true, "title": "Add a feed, no feed found", "w": 390, "x": 940, "y": 2000 },
+    "ManageFeeds.dc.html": { "h": 844, "is_interactive": true, "title": "Manage feeds", "w": 390, "x": 1410, "y": 2000 },
+    "FeedEdit.dc.html": { "h": 844, "is_interactive": true, "title": "Edit a feed", "w": 390, "x": 1880, "y": 2000 },
+    "AddFeedChoose.dc.html": { "h": 844, "is_interactive": true, "title": "Add a feed, several feeds found", "w": 390, "x": 2350, "y": 2000 },
+    "HomeEmpty.dc.html": { "h": 844, "is_interactive": true, "title": "Home, no feed yet", "w": 390, "x": 0, "y": 3264 },
+    "HomeFetching.dc.html": { "h": 844, "is_interactive": true, "title": "Home, fetching, one feed failed", "w": 390, "x": 470, "y": 3264 },
+    "ReaderFeedOnly.dc.html": { "h": 844, "is_interactive": true, "title": "Reader, full article not available", "w": 390, "x": 940, "y": 3264 },
+    "IconKGreen.dc.html": { "h": 640, "title": "Icon A, K on kiosk green", "w": 480, "x": 0, "y": 4528 },
+    "IconMasthead.dc.html": { "h": 640, "title": "Icon B, masthead", "w": 480, "x": 560, "y": 4528 },
+    "IconKiosk.dc.html": { "h": 640, "title": "Icon C, the kiosk", "w": 480, "x": 1120, "y": 4528 }
+  },
+  "createdOnFiles": { "at": "2026-12-16T13:00:00Z", "v": 1 },
+  "designSystems": [],
+  "launch": { "view": "canvas" },
+  "notes": {
+    "heading": { "kind": "title1", "maxW": 2270, "text": "Kiosque — phone screens", "w": 240, "x": 0, "y": -300 },
+    "heading-feeds": { "kind": "title1", "maxW": 2740, "text": "Add a feed, manage feeds", "x": 0, "y": 1700 },
+    "heading-states": { "kind": "title1", "maxW": 1330, "text": "States", "x": 0, "y": 2964 },
+    "heading-icons": { "kind": "title1", "maxW": 1600, "text": "App icon, three options", "x": 0, "y": 4228 }
+  },
+  "order": [
+    "Main.dc.html",
+    "Articles.dc.html",
+    "ArticlesDark.dc.html",
+    "Reader.dc.html",
+    "Settings.dc.html",
+    "AddFeed.dc.html",
+    "AddFeedFound.dc.html",
+    "AddFeedError.dc.html",
+    "ManageFeeds.dc.html",
+    "FeedEdit.dc.html",
+    "AddFeedChoose.dc.html",
+    "HomeEmpty.dc.html",
+    "HomeFetching.dc.html",
+    "ReaderFeedOnly.dc.html",
+    "IconKGreen.dc.html",
+    "IconMasthead.dc.html",
+    "IconKiosk.dc.html"
+  ],
+  "pages": [],
+  "title": "Kiosque"
+}

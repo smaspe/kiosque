@@ -1,0 +1,224 @@
+<!-- The reader screen. It shows the article whose id is in the route, and reads the store `app`.
+ The list of the store is the list that the user came from: the way back and the next article
+ use it. -->
+<div
+  x-data="{
+    // The text of the article on the screen, `{ id, html, fullHtml }`, or null before the read
+    // of the text ends.
+    body: null,
+    // The id of the article of the route, as a number. The route of another screen can have an
+    // id too: it is not the id of an article.
+    get id() {
+      const { screen, id } = $store.app.route;
+      return screen === 'reader' ? Number(id) : null;
+    },
+    // The store replaces its articles after each action, so each use looks the article up.
+    get article() {
+      return $store.app.articles.find((article) => article.id === this.id);
+    },
+    get listAddress() {
+      const { kind, id } = $store.app.list;
+      if (kind === 'category' && id === null) return '#/list/uncategorised';
+      return id === null ? `#/list/${kind}` : `#/list/${kind}/${id}`;
+    },
+    get next() {
+      return this.article && $store.app.nextArticle(this.article);
+    },
+    // An article without a date uses the time of its fetch.
+    get date() {
+      return new Date(this.article.date ?? this.article.fetchedAt).toLocaleString('en-GB', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+      });
+    },
+    // The full article when the app has it, else the text from the feed.
+    get html() {
+      return this.body?.fullHtml ?? this.body?.html ?? '';
+    },
+    // The state of the fetch of the full article, while the screen shows the text from the
+    // feed: 'fetching' or 'unavailable'.
+    get notice() {
+      return this.body && !this.body.fullHtml && $store.app.fullTextState[this.id];
+    },
+    // The route arrives on an article. An unread article becomes read, once: 'Mark as unread'
+    // keeps the article unread while the route stays on it. An article without its full text
+    // asks for it, unless that fetch is in progress.
+    async open() {
+      this.body = null;
+      const { id, article } = this;
+      if (!article) return;
+      if (!article.read) $store.app.setRead(id, true);
+      const body = await this.read(id);
+      if (!body.fullHtml && $store.app.fullTextState[id] !== 'fetching') this.fetchFull(id);
+    },
+    // The screen shows the text only when the route is still on this article.
+    async read(id) {
+      const body = await $store.app.readBody(id);
+      if (this.id === id) this.body = body;
+      return body;
+    },
+    // The store fetches the full article. When the article has it, the screen reads the text
+    // again.
+    async fetchFull(id) {
+      await $store.app.fetchFullText(id);
+      if ($store.app.fullTextState[id] === 'available') this.read(id);
+    },
+  }"
+  x-init="
+    open();
+    $watch('$store.app.route', () => open());
+  "
+>
+  <header>
+    <a class="back" :href="listAddress">
+      <svg
+        aria-hidden="true"
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M15 5l-7 7 7 7" />
+      </svg>
+      <span x-text="$store.app.listTitle"></span>
+    </a>
+    <template x-if="article">
+      <div class="controls">
+        <!-- A read article shows "Mark unread". An unread article shows the dot of the list and
+         "Unread", and a press makes it read. -->
+        <button
+          class="read-state"
+          type="button"
+          :aria-pressed="!article.read"
+          @click="$store.app.setRead(id, !article.read)"
+        >
+          <span class="dot" aria-hidden="true" x-show="!article.read"></span>
+          <span x-text="article.read ? 'Mark unread' : 'Unread'"></span>
+        </button>
+        <button
+          class="icon-button"
+          type="button"
+          aria-label="Save"
+          :aria-pressed="article.saved"
+          @click="$store.app.setSaved(id, !article.saved)"
+        >
+          <svg
+            aria-hidden="true"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linejoin="round"
+          >
+            <path d="M6 4h12v17l-6-4-6 4z" />
+          </svg>
+        </button>
+        <a
+          class="icon-button"
+          aria-label="Open the original page"
+          :href="article.link"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg
+            aria-hidden="true"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" />
+          </svg>
+        </a>
+      </div>
+    </template>
+  </header>
+
+  <!-- The name of the feed and the title are the text of another site, so the page shows them
+   as text. -->
+  <template x-if="article">
+    <article>
+      <div class="label" x-text="article.feedTitle"></div>
+      <h1 x-text="article.title"></h1>
+
+      <!-- The progress of the fetch of the full article is in the line of the date, and the
+       notice of a fetch that failed is under the text: the text does not move when one of them
+       appears or disappears. -->
+      <div class="dateline">
+        <span x-text="date"></span>
+        <span role="status" x-show="notice === 'fetching'">Fetching…</span>
+      </div>
+
+      <!-- The text of the article is the HTML of another site. Alpine does not read anything
+       inside an element that has `x-ignore`, and it does not run any other directive of that
+       element. So the parent writes the text into it. -->
+      <div x-effect="$el.firstElementChild.innerHTML = html">
+        <div class="text" x-ignore></div>
+      </div>
+      <div class="end" aria-hidden="true" x-show="body"></div>
+
+      <div class="notice" role="status" x-show="notice === 'unavailable'">
+        <svg
+          aria-hidden="true"
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M12 4l9 16H3z" />
+          <path d="M12 10v5M12 17.5v.5" />
+        </svg>
+        <span>Full article not available. Kiosque shows the text from the feed.</span>
+        <div class="actions">
+          <button type="button" @click="fetchFull(id)">Try again</button>
+          <a :href="article.link" target="_blank" rel="noopener noreferrer">
+            Open the original page
+          </a>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <template x-if="!article">
+    <p class="empty">Kiosque does not have this article.</p>
+  </template>
+
+  <template x-if="next">
+    <footer>
+      <div class="label">Next in <span x-text="$store.app.listTitle"></span></div>
+      <a :href="`#/article/${next.id}`">
+        <span x-text="next.title"></span>
+        <svg
+          aria-hidden="true"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M9 5l7 7-7 7" />
+        </svg>
+      </a>
+    </footer>
+  </template>
+</div>

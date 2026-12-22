@@ -1,0 +1,205 @@
+<!-- The home screen. It reads the store `app`: the counts, the categories with their feeds, and
+ the state of a fetch run. -->
+<header class="header">
+  <div class="label dateline">
+    <span
+      x-text="new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })"
+    ></span>
+    <!-- A run over zero feeds does not have any progress to show. -->
+    <span
+      role="status"
+      x-show="$store.app.fetching && $store.app.progress.total"
+      x-text="`Fetching ${$store.app.progress.done} of ${$store.app.progress.total}`"
+    ></span>
+    <!-- After a run that did not reach the app's own site, "No network" takes the place of the
+     time of the last run. -->
+    <span role="status" x-show="!$store.app.fetching && $store.app.offline">No network</span>
+    <span
+      x-show="!$store.app.fetching && !$store.app.offline && $store.app.lastFetch"
+      x-text="`Updated ${$store.app.clockOf($store.app.lastFetch, Date.now())}`"
+    ></span>
+  </div>
+  <h1>Kiosque</h1>
+  <div class="double-rule"></div>
+  <div
+    role="progressbar"
+    aria-label="Fetch"
+    aria-valuemin="0"
+    :aria-valuemax="$store.app.progress.total"
+    :aria-valuenow="$store.app.progress.done"
+    x-show="$store.app.fetching && $store.app.progress.total"
+  >
+    <div :style="`width: ${($store.app.progress.done / $store.app.progress.total) * 100}%`"></div>
+  </div>
+</header>
+
+<!-- A group is a category with its feeds. The feeds without a category are the last group,
+ and the screen shows that group only when it has a feed. -->
+<nav class="content" aria-label="Feeds" x-show="$store.app.feeds.length">
+  <div class="lists">
+    <a class="row" href="#/list/all">
+      <span>All unread</span>
+      <span class="count" x-text="$store.app.unreadOf('all')"></span>
+    </a>
+    <a class="row saved" href="#/list/saved">
+      <span class="name">
+        <svg aria-hidden="true" width="16" height="18" viewBox="0 0 16 18">
+          <path d="M2 1h12v16l-6-4-6 4z" />
+        </svg>
+        Saved
+      </span>
+      <span class="count" x-text="$store.app.savedCount"></span>
+    </a>
+  </div>
+
+  <template x-for="group in $store.app.home.groups" :key="group.id ?? 'uncategorised'">
+    <div>
+      <a
+        class="section-heading"
+        :href="group.id === null ? '#/list/uncategorised' : `#/list/category/${group.id}`"
+      >
+        <span x-text="group.id === null ? 'Uncategorised' : group.name"></span>
+        <span class="count" x-text="$store.app.unreadOf('category', group.id)"></span>
+      </a>
+
+      <template x-for="feed in group.feeds" :key="feed.id">
+        <a
+          class="row feed"
+          :class="{ 'all-read': !unread }"
+          :href="`#/list/feed/${feed.id}`"
+          x-data="{
+            get unread() {
+              return $store.app.unreadOf('feed', feed.id);
+            },
+          }"
+        >
+          <span class="name">
+            <!-- The logo is the image of another site, so the page requests it at the relay. -->
+            <template x-if="feed.logo">
+              <img class="logo" :src="$store.app.relayAddress(feed.logo)" alt="" />
+            </template>
+            <template x-if="!feed.logo">
+              <span class="logo" aria-hidden="true" x-text="$store.app.initialsOf(feed.title)"></span>
+            </template>
+            <span x-text="feed.title"></span>
+          </span>
+          <!-- "Fetch failed" is in the place of the count. -->
+          <span class="failed" x-show="feed.failed">
+            <svg
+              aria-hidden="true"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 4l9 16H3z" />
+              <path d="M12 10v5M12 17.5v.5" />
+            </svg>
+            Fetch failed
+          </span>
+          <span class="count" x-show="!feed.failed && unread" x-text="unread"></span>
+          <span class="note" x-show="!feed.failed && !unread">all read</span>
+        </a>
+      </template>
+    </div>
+  </template>
+</nav>
+
+<!-- Without any feed, the screen says how to start. With the feeds of an OPML file, the screen
+ shows the feeds. `notOpml` is true when the last file that the user chose is not an OPML
+ file. -->
+<main class="content" x-show="!$store.app.feeds.length" x-data="{ notOpml: false }">
+  <h2>Your kiosk is empty</h2>
+  <p class="lede">Add a feed, and Kiosque fetches its articles and stores them on this device.</p>
+  <a class="button primary" href="#/add">Add a feed</a>
+  <!-- The label opens the file chooser of the browser. The field is empty after the import, so
+   the user can choose the same file again. -->
+  <label class="button">
+    Import an OPML file
+    <input
+      type="file"
+      @change="
+        notOpml = !(await $store.app.importOpml(await $el.files[0].text()));
+        $el.value = '';
+      "
+    />
+  </label>
+  <div class="import-result" role="alert" x-show="notOpml">
+    <svg
+      aria-hidden="true"
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M12 4l9 16H3z" />
+      <path d="M12 10v5M12 17.5v.5" />
+    </svg>
+    This file is not an OPML file
+  </div>
+  <p class="hint">An OPML file is the list of feeds that another reader exports.</p>
+</main>
+
+<footer>
+  <button
+    type="button"
+    :disabled="$store.app.fetching || !$store.app.feeds.length"
+    @click="$store.app.refresh()"
+  >
+    <svg
+      aria-hidden="true"
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.6"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M20 11a8 8 0 1 0-2.3 5.7" />
+      <path d="M20 4v7h-7" />
+    </svg>
+    <span x-text="$store.app.fetching && $store.app.progress.total ? 'Fetching…' : 'Refresh'"></span>
+  </button>
+  <a href="#/add">
+    <svg
+      aria-hidden="true"
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.6"
+      stroke-linecap="round"
+    >
+      <path d="M12 5v14M5 12h14" />
+    </svg>
+    Add feed
+  </a>
+  <a href="#/settings">
+    <svg
+      aria-hidden="true"
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.6"
+      stroke-linecap="round"
+    >
+      <path d="M4 7h10M18 7h2M4 17h2M10 17h10" />
+      <circle cx="16" cy="7" r="2" />
+      <circle cx="8" cy="17" r="2" />
+    </svg>
+    Settings
+  </a>
+</footer>

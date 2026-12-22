@@ -1,0 +1,136 @@
+<!-- The screen of one feed. It shows the feed whose id is in the route, and reads the store
+ `app`. The user renames the feed, puts it in another category, or removes it. -->
+<div
+  x-data="{
+    // The id of the feed of the route, as a number. The route of another screen can have an id
+    // too: it is not the id of a feed.
+    get id() {
+      const { screen, id } = $store.app.route;
+      return screen === 'feed-edit' ? Number(id) : null;
+    },
+    // The store replaces its feeds after each action, so each use looks the feed up.
+    get feed() {
+      return $store.app.feeds.find((feed) => feed.id === this.id);
+    },
+    // The text of the name field. It becomes the stored name only when that name changes: a
+    // fetch run replaces the feeds of the store, and it does not replace what the user types.
+    name: '',
+    // The store refuses an empty name. The field then shows the stored name again, unless the
+    // route is on another feed.
+    async rename() {
+      const { id } = this;
+      await $store.app.renameFeed(id, this.name);
+      if (this.id === id) this.name = this.feed.title;
+    },
+    // 'New category…' asks for a name in the browser's own dialog. The store refuses an empty
+    // name, and a dialog that the user cancels gives an empty name: the feed then stays in its
+    // category. The control shows the stored category again, unless the route is on another
+    // feed.
+    async move(select) {
+      const { id } = this;
+      if (select.value === 'new') {
+        const category = await $store.app.addCategory(prompt('Name of the new category') ?? '');
+        if (category) await $store.app.moveFeed(id, category.id);
+      } else {
+        await $store.app.moveFeed(id, select.value);
+      }
+      await this.$nextTick();
+      if (this.id === id) select.value = this.feed.categoryId ?? '';
+    },
+    // The feeds screen shows at once: a removed feed does not have a screen.
+    remove() {
+      const { id, feed } = this;
+      const question = `Remove the feed “${feed.title}”? Kiosque deletes its articles. Its saved articles stay in “Saved”.`;
+      if (!confirm(question)) return;
+      location.hash = '#/feeds';
+      $store.app.removeFeed(id);
+    },
+  }"
+  x-init="
+    name = feed?.title ?? '';
+    $watch('feed?.title', (title) => (name = title ?? ''));
+  "
+>
+  <header class="header">
+    <a class="back" href="#/feeds">
+      <svg
+        aria-hidden="true"
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M15 5l-7 7 7 7" />
+      </svg>
+      Feeds
+    </a>
+    <!-- The name and the address of a feed are the text of another site, so the page shows them
+     as text. -->
+    <template x-if="feed">
+      <div class="heading">
+        <!-- The logo is the image of another site, so the page requests it at the relay. -->
+        <template x-if="feed.logo">
+          <img class="logo" :src="$store.app.relayAddress(feed.logo)" alt="" />
+        </template>
+        <template x-if="!feed.logo">
+          <span class="logo" aria-hidden="true" x-text="$store.app.initialsOf(feed.title)"></span>
+        </template>
+        <h1 x-text="feed.title"></h1>
+      </div>
+    </template>
+    <div class="double-rule"></div>
+  </header>
+
+  <template x-if="feed">
+    <main class="content">
+      <!-- The feed gets the new name when the user leaves the field or presses Enter. -->
+      <label for="feed-name">Name</label>
+      <input id="feed-name" type="text" x-model="name" @change="rename()" />
+
+      <!-- Each option states whether it is the category of the feed: the control then shows the
+       stored category when the categories arrive after the control. -->
+      <label for="feed-edit-category">Category</label>
+      <select id="feed-edit-category" @change="move($el)">
+        <template x-for="category in $store.app.home.categories" :key="category.id">
+          <option
+            :value="category.id"
+            :selected="category.id === feed.categoryId"
+            x-text="category.name"
+          ></option>
+        </template>
+        <option value="" :selected="feed.categoryId === null">Uncategorised</option>
+        <option value="new">New category…</option>
+      </select>
+
+      <div class="field-label">Feed address</div>
+      <div class="address" x-text="feed.address"></div>
+
+      <button class="button" type="button" @click="remove()">
+        <svg
+          aria-hidden="true"
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" />
+        </svg>
+        Remove this feed
+      </button>
+    </main>
+  </template>
+
+  <template x-if="!feed">
+    <main class="content">
+      <p class="empty">Kiosque does not have this feed.</p>
+    </main>
+  </template>
+</div>

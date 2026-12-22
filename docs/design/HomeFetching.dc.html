@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kiosque home, fetch in progress</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{color:#1F5A44}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F5F2EA; color: #1B1B19; font-family: 'Newsreader', Georgia, serif; display: flex; flex-direction: column">
+
+<header style="padding: 20px 20px 0">
+<div style="display: flex; justify-content: space-between; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5F5C55">
+<span>Wednesday 16 December</span>
+<span role="status" style="color: #1F5A44">Fetching 3 of 7</span>
+</div>
+<h1 style="margin: 4px 0 8px; font-size: 48px; line-height: 1.05; font-weight: 600; letter-spacing: -0.015em">Kiosque</h1>
+<div style="height: 3px; border-top: 2px solid #1B1B19; border-bottom: 1px solid #1B1B19"></div>
+<div role="progressbar" aria-label="Fetch" aria-valuemin="0" aria-valuemax="7" aria-valuenow="3" style="height: 3px; margin-top: 2px; background: #D8D3C6">
+<div style="width: 43%; height: 100%; background: #1F5A44"></div>
+</div>
+</header>
+
+<nav aria-label="Feeds" style="flex: 1; padding: 0 20px; display: flex; flex-direction: column">
+
+<a href="Articles.dc.html" style="display: flex; justify-content: space-between; align-items: center; min-height: 52px; border-bottom: 1px solid #D8D3C6">
+<span style="font-size: 21px; font-weight: 600">All unread</span>
+<span style="font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600; color: #1F5A44">47</span>
+</a>
+<a href="Articles.dc.html" style="display: flex; justify-content: space-between; align-items: center; min-height: 52px">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 21px; font-weight: 600">
+<svg aria-hidden="true" width="16" height="18" viewBox="0 0 16 18" fill="#1F5A44"><path d="M2 1h12v16l-6-4-6 4z"/></svg>
+Saved
+</span>
+<span style="font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600; color: #5F5C55">7</span>
+</a>
+
+<a href="Articles.dc.html" style="display: flex; justify-content: space-between; align-items: flex-end; padding: 14px 0 6px; border-bottom: 1px solid #1B1B19; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase">
+<span>News</span>
+<span style="color: #5F5C55">35</span>
+</a>
+<a href="Articles.dc.html" style="display: flex; justify-content: space-between; align-items: center; min-height: 46px; border-bottom: 1px solid #D8D3C6">
+<span style="display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 500"><span aria-hidden="true" style="flex: none; width: 24px; height: 24px; border-radius: 3px; background: #1B1B19; color: #F5F2EA; display: flex; align-items: center; justify-content: center; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600">G</span>The Guardian · World</span>
+<span style="font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600; color: #1F5A44">15</span>
+</a>
+<a href="Articles.dc.html" style="display: flex; justify-content: space-between; align-items: center; min-height: 46px; border-bottom: 1px solid #D8D3C6">
+<span style="display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 500"><span aria-hidden="true" style="flex: none; width: 24px; height: 24px; border-radius: 3px; background: #1F5A44; color: #F5F2EA; display: flex; align-items: center; justify-content: center; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600">24</span>France 24</span>
+<span style="font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600; color: #1F5A44">11</span>
+</a>
+<a href="Articles.dc.html" style="display: flex; justify-content: space-between; align-items: center; min-height: 46px; border-bottom: 1px solid #D8D3C6">
+<span style="display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 500"><span aria-hidden="true" style="flex: none; width: 24px; height: 24px; border-radius: 3px; background: #5F5C55; color: #F5F2EA; display: flex; align-items: center; justify-content: center; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600">fi</span>franceinfo</span>
+<span style="font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600; color: #1F5A44">6</span>
+</a>
+<a href="Articles.dc.html" style="display: flex; justify-content: space-between; align-items: center; min-height: 46px">
+<span style="display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 500"><span aria-hidden="true" style="flex: none; width: 24px; height: 24px; border-radius: 3px; background: #1B1B19; color: #F5F2EA; display: flex; align-items: center; justify-content: center; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600">L</span>The Local Germany</span>
+<span style="font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600; color: #1F5A44">3</span>
+</a>
+
+<a href="Articles.dc.html" style="display: flex; justify-content: space-between; align-items: flex-end; padding: 14px 0 6px; border-bottom: 1px solid #1B1B19; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase">
+<span>Tech</span>
+<span style="color: #5F5C55">8</span>
+</a>
+<a href="Articles.dc.html" style="display: flex; justify-content: space-between; align-items: center; min-height: 46px">
+<span style="display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 500"><span aria-hidden="true" style="flex: none; width: 24px; height: 24px; border-radius: 3px; background: #5F5C55; color: #F5F2EA; display: flex; align-items: center; justify-content: center; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600">A</span>Ars Technica</span>
+<span style="font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600; color: #1F5A44">8</span>
+</a>
+
+<a href="Articles.dc.html" style="display: flex; justify-content: space-between; align-items: flex-end; padding: 14px 0 6px; border-bottom: 1px solid #1B1B19; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase">
+<span>Vancouver</span>
+<span style="color: #5F5C55">4</span>
+</a>
+<a href="Articles.dc.html" style="display: flex; justify-content: space-between; align-items: center; min-height: 46px">
+<span style="display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 500"><span aria-hidden="true" style="flex: none; width: 24px; height: 24px; border-radius: 3px; background: #1F5A44; color: #F5F2EA; display: flex; align-items: center; justify-content: center; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600">GS</span>The Georgia Straight</span>
+<span style="display: flex; align-items: center; gap: 5px; font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600; color: #9A3B2E">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3z"/><path d="M12 10v5M12 17.5v.5"/></svg>
+Fetch failed
+</span>
+</a>
+
+<div style="padding: 14px 0 6px; border-bottom: 1px solid #1B1B19; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase">Uncategorised</div>
+<a href="Articles.dc.html" style="display: flex; justify-content: space-between; align-items: center; min-height: 46px; color: #6F6B63">
+<span style="display: flex; align-items: center; gap: 10px; font-size: 18px"><span aria-hidden="true" style="flex: none; width: 24px; height: 24px; box-sizing: border-box; border: 1px solid #6F6B63; border-radius: 3px; display: flex; align-items: center; justify-content: center; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600">x</span>xkcd</span>
+<span style="font-family: 'Inter', sans-serif; font-size: 12px">all read</span>
+</a>
+</nav>
+
+<footer style="display: flex; border-top: 1px solid #1B1B19; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 500">
+<button type="button" disabled style="flex: 1; min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #6F6B63; cursor: default">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+Fetching…
+</button>
+<a href="AddFeed.dc.html" style="flex: 1; min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+Add feed
+</a>
+<a href="Settings.dc.html" style="flex: 1; min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+Settings
+</a>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1264 @@
+/* A newsstand: newsprint paper, ink, hairline rules, and the dark green of a kiosk as the only
+   accent. */
+/* Each token has its light value, then its dark value. `color-scheme` states which one
+   applies, and it gives the same scheme to what the browser draws itself: a scroll bar, the
+   list of a select. Without a stored choice the scheme follows the system. A stored choice is
+   in `data-theme` of `html`, and it beats the system in both directions. */
+:root {
+  color-scheme: light dark;
+  --ground: light-dark(#f5f2ea, #262722);
+  --text: light-dark(#1b1b19, #e8e4d8);
+  --text-secondary: light-dark(#5f5c55, #b3ae9f);
+  --text-read: light-dark(#6f6b63, #a29e91);
+  --rule: light-dark(#d8d3c6, #3e3f38);
+  --rule-strong: light-dark(#1b1b19, #6b6c63);
+  --accent: light-dark(#1f5a44, #8ccbae);
+  /* The design does not specify the dark value of --error. */
+  --error: light-dark(#9a3b2e, #e39a8c);
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+/* The other colour sets. The user chooses one in the settings, and `html` has its name in
+   `data-colours`. Each text colour has a contrast of 4.5 or more against the ground of its
+   set. */
+/* Presse: cooler paper and the blue of printing ink. */
+:root[data-colours="presse"] {
+  --ground: light-dark(#f4f3ee, #23262b);
+  --text: light-dark(#17191d, #e4e6ea);
+  --text-secondary: light-dark(#575b63, #adb2ba);
+  --text-read: light-dark(#6a6e76, #9a9fa8);
+  --rule: light-dark(#d5d6d0, #3a3e45);
+  --rule-strong: light-dark(#17191d, #666b74);
+  --accent: light-dark(#1d4a7a, #93b9e6);
+  --error: light-dark(#9a3b2e, #e39a8c);
+}
+/* Bordeaux: warm paper and a wine red. The error colour is amber, so an error does not look
+   like the accent. */
+:root[data-colours="bordeaux"] {
+  --ground: light-dark(#f6f1ea, #282423);
+  --text: light-dark(#1d1a18, #eae3da);
+  --text-secondary: light-dark(#615a53, #b6ada2);
+  --text-read: light-dark(#716a62, #a59c92);
+  --rule: light-dark(#dcd3c6, #423c39);
+  --rule-strong: light-dark(#1d1a18, #70675f);
+  --accent: light-dark(#7a2434, #e3a0a8);
+  --error: light-dark(#7d5200, #e0b45c);
+}
+/* Ardoise: slate grey paper and a burnt ochre. */
+:root[data-colours="ardoise"] {
+  --ground: light-dark(#eef0ee, #242727);
+  --text: light-dark(#1a1c1c, #e2e6e3);
+  --text-secondary: light-dark(#585d5c, #abb1ae);
+  --text-read: light-dark(#666b6a, #999f9c);
+  --rule: light-dark(#d0d4d1, #3b3f3e);
+  --rule-strong: light-dark(#1a1c1c, #676c6a);
+  --accent: light-dark(#8a4b12, #e2b071);
+  --error: light-dark(#9a2e3b, #e8949c);
+}
+/* Encre: white paper, black ink and an aubergine accent. */
+:root[data-colours="encre"] {
+  --ground: light-dark(#fbfaf7, #25252a);
+  --text: light-dark(#111111, #ececec);
+  --text-secondary: light-dark(#555555, #b0b0b3);
+  --text-read: light-dark(#6b6b6b, #9c9ca0);
+  --rule: light-dark(#dddbd5, #38383b);
+  --rule-strong: light-dark(#111111, #68686c);
+  --accent: light-dark(#4a2f6b, #c3aee6);
+  --error: light-dark(#9a3b2e, #e39a8c);
+}
+
+/* Newsreader and Inter, one file for each set of characters. An upright file contains every
+   weight from 400 to 600. The italic of Newsreader has the weight 400 only. The browser asks
+   for a file only when the page shows a character of its range.
+
+   The file of Newsreader states an ascent of 74% and a descent of 26%, and its capitals are
+   71.5% high: a line has 2.5% above the capitals and 26% under the base line, so a text is
+   above the middle of its line. The ascent of 97.5% puts 26% above the capitals too. */
+@font-face {
+  font-family: "Newsreader"; font-style: normal; font-weight: 400 600; font-display: swap;
+  ascent-override: 97.5%; descent-override: 26%;
+  src: url(vendor/newsreader-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Newsreader"; font-style: normal; font-weight: 400 600; font-display: swap;
+  ascent-override: 97.5%; descent-override: 26%;
+  src: url(vendor/newsreader-latin-ext.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+    U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113,
+    U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Newsreader"; font-style: italic; font-weight: 400; font-display: swap;
+  ascent-override: 97.5%; descent-override: 26%;
+  src: url(vendor/newsreader-italic-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Newsreader"; font-style: italic; font-weight: 400; font-display: swap;
+  ascent-override: 97.5%; descent-override: 26%;
+  src: url(vendor/newsreader-italic-latin-ext.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+    U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113,
+    U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Inter"; font-style: normal; font-weight: 400 600; font-display: swap;
+  src: url(vendor/inter-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Inter"; font-style: normal; font-weight: 400 600; font-display: swap;
+  src: url(vendor/inter-latin-ext.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+    U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113,
+    U+2C60-2C7F, U+A720-A7FF;
+}
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--text);
+  font-family: "Newsreader", Georgia, serif;
+}
+/* The page stays hidden until Alpine has started, so the screens that the route does not show
+   never flash. */
+[x-cloak] { display: none !important; }
+
+/* The shared rules of the screens. The rules of one screen are below them, each under the tag
+   of its screen. */
+
+/* A link and a button look like the text around them. A class gives them another look. */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:hover { color: var(--accent); }
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+button:disabled {
+  color: var(--text-read);
+  cursor: default;
+}
+/* The outline shows the control that the keyboard is on. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* A screen is a column that is at least as high as the window. The design is for a phone, so
+   in a wider window the column is at most 720 px wide and is in the centre. */
+home-screen,
+articles-screen,
+reader-screen,
+add-feed-screen,
+feeds-screen,
+feed-edit-screen,
+settings-screen {
+  display: none;
+  flex-direction: column;
+  max-width: 720px;
+  min-height: 100dvh;
+  margin: 0 auto;
+}
+/* The page shows one screen: the one that `data-screen` of `body` states. */
+[data-screen="home"] home-screen,
+[data-screen="articles"] articles-screen,
+[data-screen="reader"] reader-screen,
+[data-screen="add-feed"] add-feed-screen,
+[data-screen="feeds"] feeds-screen,
+[data-screen="feed-edit"] feed-edit-screen,
+[data-screen="settings"] settings-screen { display: flex; }
+
+/* The undo line (what the last action did, and "Undo") and the line for a new version of the
+   app. A line is over the content at the bottom of the window, as wide as the content of a
+   screen, with the colours of the page inverted. On Home it is above the bar of actions. */
+.undo,
+.renewed {
+  position: fixed;
+  z-index: 1;
+  left: 50%;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  translate: -50%;
+  box-sizing: border-box;
+  width: calc(min(720px, 100%) - 2 * var(--side, 20px));
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 16px;
+  background: var(--text);
+  color: var(--ground);
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+}
+.undo span,
+.renewed span { flex: 1; }
+.undo button,
+.renewed button {
+  min-height: 48px;
+  padding: 0 4px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+[data-screen="home"] :is(.undo, .renewed) { bottom: calc(80px + env(safe-area-inset-bottom)); }
+
+/* The header of a screen: the title, then the double rule. */
+.header { padding: 8px 20px 0; }
+.header h1 {
+  margin: 0 0 8px;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+.double-rule {
+  height: 3px;
+  border-top: 2px solid var(--rule-strong);
+  border-bottom: 1px solid var(--rule-strong);
+}
+/* The link above the title: a chevron and the name of the screen that it returns to. */
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+}
+/* The line of the title: the title, and an action or a logo beside it. */
+.heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.heading h1 { margin: 0; }
+
+/* The content of a screen fills the column under the header. Each child has the full width. */
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0 20px;
+}
+
+/* A small label, and the heading of a section, which is a label on a strong rule. */
+.label,
+.section-heading {
+  font-family: "Inter", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin: 0;
+  padding: 14px 0 6px;
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+/* A row of a list: its name at the left, its count or its mark at the right, and a hairline
+   under it. The last row of a group does not have a hairline. */
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 18px;
+}
+.row:last-child { border-bottom: 0; }
+/* The logo of a feed. A feed without a logo shows its initial in an outlined square. */
+.logo {
+  flex: none;
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  border-radius: 3px;
+}
+img.logo { object-fit: contain; }
+span.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid;
+  font-family: "Inter", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* A button with a text. The primary button is the main action of a screen. */
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 48px;
+  border: 1px solid var(--text);
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+}
+.button.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--ground);
+}
+/* The action beside the title of a screen: an icon and a text in an accent outline. It keeps
+   its width when the title is long. */
+.outline-button {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* A button that is an icon without a text. It needs an `aria-label`. */
+.icon-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+}
+
+/* A label with a file field opens the file chooser of the browser. The field is not drawn, and
+   the keyboard still reaches it: the outline is then on the label. */
+label:has(> input[type="file"]) { cursor: pointer; }
+label:has(> input[type="file"]:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+label > input[type="file"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+}
+/* The result of an import: one line under the control. An error has an icon and a text: the
+   colour alone does not give the information. */
+.import-result {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+.import-result[role="alert"] {
+  font-weight: 600;
+  color: var(--error);
+}
+.import-result svg { flex: none; }
+
+/* The home screen. */
+home-screen .header { padding-top: 20px; }
+home-screen .header h1 {
+  margin-top: 4px;
+  font-size: 48px;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+/* The date, and at the right the time of the last fetch run or the progress of the run. */
+home-screen .dateline {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-secondary);
+}
+home-screen [role="status"] { color: var(--accent); }
+/* The bar does not take any height: the margin under it is the opposite of its height and of
+   the margin above it. So the lists are at the same place with the bar and without it. */
+home-screen [role="progressbar"] {
+  height: 3px;
+  margin: 2px 0 -5px;
+  background: var(--rule);
+}
+home-screen [role="progressbar"] div {
+  height: 100%;
+  background: var(--accent);
+}
+
+/* "All unread" and "Saved" are larger than the row of a feed. */
+home-screen .lists .row {
+  min-height: 52px;
+  font-size: 21px;
+  font-weight: 600;
+}
+home-screen .name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+/* A long name of a feed stays on one line and ends with "…", so a row keeps its height. */
+home-screen .feed .name > :last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+home-screen .saved .name { gap: 8px; }
+home-screen .saved svg {
+  flex: none;
+  fill: var(--accent);
+}
+/* An unread count is in the accent colour. The count of the saved articles and the count of a
+   category are not. */
+home-screen .row .count {
+  flex: none;
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+}
+home-screen .saved .count,
+home-screen .section-heading .count { color: var(--text-secondary); }
+
+/* A feed with unread articles has a medium weight. A feed without one is grey and says "all
+   read". */
+home-screen .feed { font-weight: 500; }
+home-screen .feed.all-read {
+  color: var(--text-read);
+  font-weight: 400;
+}
+home-screen .note {
+  flex: none;
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+}
+/* A failed fetch has an icon and a text: the colour alone does not give the information. */
+home-screen .failed {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--error);
+}
+
+/* The screen without any feed: the text and the two actions are in the middle of the column. */
+home-screen main { justify-content: center; }
+home-screen h2 {
+  margin: 0 0 10px;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+home-screen .lede {
+  margin: 0 0 24px;
+  font-size: 19px;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+home-screen .button + .button { margin-top: 12px; }
+home-screen .hint {
+  margin: 16px 0 0;
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+/* The bar of actions stays at the bottom of the window when the list is longer than the
+   window. Each action is an icon above its text. The outline of an action is inside it,
+   because the bar touches the edges of the column. */
+home-screen footer {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  border-top: 1px solid var(--rule-strong);
+  background: var(--ground);
+  font-family: "Inter", sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+}
+home-screen footer > * {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 60px;
+  outline-offset: -2px;
+}
+
+/* The articles screen. */
+/* "Unread" and "All" are two text tabs on a strong rule. The selected tab has a thick
+   underline. The count of "Unread" is in the accent colour. */
+articles-screen .tabs {
+  display: flex;
+  gap: 24px;
+  margin-top: 4px;
+  border-bottom: 1px solid var(--rule-strong);
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+}
+articles-screen .tabs button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-bottom: -1px;
+  border-bottom: 3px solid transparent;
+  color: var(--text-secondary);
+}
+articles-screen .tabs [aria-pressed="true"] {
+  border-color: var(--text);
+  color: var(--text);
+}
+articles-screen .tabs span { color: var(--accent); }
+
+:is(articles-screen, feed-edit-screen) .empty {
+  margin: 12px 0;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+/* The row of an article: its text at the left, and its thumbnail at the right when the article
+   has an image. The first line is the name of the feed, the age, and the mark of a saved
+   article at the right. */
+articles-screen .row {
+  align-items: stretch;
+  padding: 12px 0;
+}
+/* A finger moves a row to the left or to the right (js/swipe.js), and a vertical movement
+   scrolls the page. During the movement, the row shows at its side what the swipe does: at
+   the left for a swipe to the right, at the right for a swipe to the left. The text has the
+   accent colour from the distance at which the swipe counts. A row that returns to its place
+   takes a short time. */
+articles-screen .content { overflow-x: clip; }
+articles-screen .row {
+  position: relative;
+  touch-action: pan-y;
+  transform: translateX(var(--swipe, 0));
+  transition: transform 0.15s;
+}
+articles-screen .row[data-swiping] { transition: none; }
+articles-screen .row::before,
+articles-screen .row::after {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  visibility: hidden;
+  font-family: "Inter", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--text-secondary);
+}
+articles-screen .row::before {
+  content: attr(data-swipe-right);
+  right: 100%;
+  padding-right: 16px;
+}
+articles-screen .row::after {
+  content: attr(data-swipe-left);
+  left: 100%;
+  padding-left: 16px;
+}
+articles-screen .row[data-swiping]::before,
+articles-screen .row[data-swiping]::after { visibility: visible; }
+articles-screen .row[data-swipe="save"]::before,
+articles-screen .row[data-swipe="read"]::after { color: var(--accent); }
+/* Each row of the article list is in a slot, which is as high as its row. Each row but the
+   last one has its hairline. */
+articles-screen .slot {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+articles-screen .slot > .row { min-height: 0; }
+articles-screen .slot:not(:last-child) > .row { border-bottom: 1px solid var(--rule); }
+/* The slot of an article that became read stays a short time on the tab "Unread", then it
+   closes: the rows under it come up, and the list does not jump. A slot cannot be lower than
+   the padding and the hairline of its row, so they close with it. With "reduce motion", the
+   slot closes at once. */
+articles-screen .leaving,
+articles-screen .leaving > .row { animation: 0.25s 0.3s ease-in forwards; }
+articles-screen .leaving {
+  overflow: hidden;
+  animation-name: leave;
+}
+articles-screen .leaving > .row { animation-name: leave-row; }
+@keyframes leave {
+  to {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+}
+@keyframes leave-row {
+  to {
+    padding-block: 0;
+    border-bottom-width: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  articles-screen .leaving,
+  articles-screen .leaving > .row {
+    animation-duration: 1ms;
+    animation-delay: 0s;
+  }
+}
+articles-screen .text {
+  flex: 1;
+  min-width: 0;
+}
+articles-screen .label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  letter-spacing: 0.06em;
+}
+articles-screen .dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+articles-screen .feed-name { color: var(--accent); }
+/* The age stays on one line: a long feed name takes the lines that it needs. */
+articles-screen .age {
+  flex: none;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+articles-screen .saved-mark {
+  flex: none;
+  margin-left: auto;
+  fill: var(--accent);
+}
+articles-screen .title {
+  margin-top: 6px;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.22;
+}
+articles-screen .thumbnail {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+}
+/* A read article is grey and has a regular weight. Its thumbnail is dimmed. */
+articles-screen .read { color: var(--text-read); }
+articles-screen .read .label { font-weight: 500; }
+articles-screen .read .feed-name,
+articles-screen .read .age { color: inherit; }
+articles-screen .read .title { font-weight: 400; }
+articles-screen .read .thumbnail { opacity: 0.7; }
+
+/* The reader screen. */
+/* The element that has the state of the screen does not make a box: the bar, the article and
+   the next article are the items of the column. The screen of one feed has such an element
+   too. */
+:is(reader-screen, feed-edit-screen) > div { display: contents; }
+/* The bar: the way back at the left, the controls of the article at the right. */
+reader-screen header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 8px 8px 20px;
+  border-bottom: 1px solid var(--rule);
+}
+reader-screen .controls { display: flex; }
+/* The state of the article, as a text: a symbol alone does not say "unread". */
+reader-screen .read-state {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 10px;
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+reader-screen .read-state .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+/* The mark of a saved article is filled. That mark and the state of an unread article are in
+   the accent colour. */
+reader-screen [aria-pressed="true"] { color: var(--accent); }
+reader-screen [aria-pressed="true"] svg { fill: currentColor; }
+reader-screen .empty {
+  margin: 12px 20px;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+/* A word that is longer than the column continues on the next line. */
+reader-screen article {
+  flex: 1;
+  padding: 20px 24px;
+  overflow-wrap: break-word;
+}
+reader-screen article > .label {
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+reader-screen article > h1 {
+  margin: 10px 0 12px;
+  font-size: 33px;
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+/* The date, and at the right the progress of the fetch of the full article. */
+reader-screen .dateline {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--rule-strong);
+  border-bottom: 1px solid var(--rule);
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+reader-screen .dateline [role="status"] { color: var(--accent); }
+
+/* The notice of a fetch of the full article that failed: an icon and a text in a frame, as an
+   error. Its two actions are on a second line, under the text. */
+reader-screen .notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  column-gap: 8px;
+  margin: 20px 0;
+  padding: 14px 16px;
+  border: 1px solid var(--error);
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--error);
+}
+reader-screen .notice svg { flex: none; }
+reader-screen .notice span { flex: 1; }
+reader-screen .actions {
+  display: flex;
+  gap: 20px;
+  width: 100%;
+  margin-top: 4px;
+  padding-left: 26px;
+}
+reader-screen .actions > * {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* The text of the article is the HTML of another site: these rules give each element that the
+   app keeps its look. Nothing is wider than the column: an image becomes smaller, and a table
+   or a preformatted text scrolls sideways. */
+reader-screen .text {
+  margin-top: 20px;
+  font-size: 18px;
+  line-height: 1.6;
+}
+reader-screen .text :is(p, ul, ol, dl, blockquote, pre, table) { margin: 0 0 16px; }
+reader-screen .text :is(h1, h2, h3, h4, h5, h6) {
+  margin: 28px 0 8px;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+reader-screen .text :is(h3, h4, h5, h6) { font-size: 19px; }
+reader-screen .text a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+reader-screen .text img {
+  max-width: 100%;
+  height: auto;
+}
+reader-screen .text figure { margin: 20px 0; }
+reader-screen .text figure img {
+  display: block;
+  width: 100%;
+}
+reader-screen .text figcaption {
+  margin-top: 8px;
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+reader-screen .text blockquote {
+  padding-left: 16px;
+  border-left: 1px solid var(--rule-strong);
+  font-style: italic;
+  color: var(--text-secondary);
+}
+reader-screen .text :is(ul, ol) { padding-left: 24px; }
+reader-screen .text hr {
+  margin: 20px 0;
+  border: 0;
+  border-top: 1px solid var(--rule);
+}
+reader-screen .text :is(table, pre) { overflow-x: auto; }
+reader-screen .text table {
+  display: block;
+  border-collapse: collapse;
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+}
+reader-screen .text :is(th, td) {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+reader-screen .text :is(pre, code) { font-size: 14px; }
+/* The mark at the end of the text. */
+reader-screen .end {
+  width: 8px;
+  height: 8px;
+  margin-top: 20px;
+  background: var(--accent);
+}
+
+/* The next article of the list: a label, then the title and a chevron. */
+reader-screen footer {
+  padding: 16px 24px 20px;
+  border-top: 1px solid var(--rule-strong);
+}
+reader-screen footer .label { color: var(--text-secondary); }
+reader-screen footer a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  margin-top: 4px;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.22;
+}
+reader-screen footer svg { flex: none; }
+
+/* The add-feed screen. */
+/* A form and the group of one state do not make a box: their children are the items of the
+   column. */
+add-feed-screen :is(form, .step) { display: contents; }
+/* The label of a field, and the field. The screen of one feed has the same fields. */
+:is(add-feed-screen, feed-edit-screen) label,
+feed-edit-screen .field-label {
+  margin: 20px 0 6px;
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+:is(add-feed-screen, feed-edit-screen) :is(input, select) {
+  box-sizing: border-box;
+  height: 48px;
+  padding: 0 12px;
+  border: 1px solid var(--text);
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 18px;
+}
+/* The list of a select has the background of the select, so the select has the ground. */
+:is(add-feed-screen, feed-edit-screen) select {
+  padding: 0 10px;
+  background: var(--ground);
+}
+add-feed-screen .button { margin-top: 12px; }
+add-feed-screen .step .button { margin-top: 16px; }
+/* A sentence that says what the user does next. */
+add-feed-screen p {
+  margin: 16px 0 0;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+add-feed-screen .section-heading {
+  margin-top: 20px;
+  padding-top: 0;
+}
+add-feed-screen .idle .section-heading { margin-top: 28px; }
+/* A row is a button: its text starts at the left. */
+add-feed-screen .row {
+  min-height: 48px;
+  text-align: left;
+}
+add-feed-screen .row svg { flex: none; }
+/* A row that is the label of a file field has the look of a row, not the look of the label of
+   a field. The line of its result is under it, so it does not have a hairline. */
+add-feed-screen label.row {
+  margin: 0;
+  border-bottom: 0;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: inherit;
+  color: inherit;
+}
+
+/* An error has an icon and a text: the colour alone does not give the information. The frame
+   of the field with the error is thicker. The button under an error is 16 px under it. */
+add-feed-screen [aria-invalid="true"] { border: 2px solid var(--error); }
+add-feed-screen .problem {
+  display: flex;
+  gap: 10px;
+  margin: 12px 0 4px;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--error);
+}
+add-feed-screen .problem svg {
+  flex: none;
+  margin-top: 2px;
+}
+add-feed-screen .problem p {
+  margin-top: 4px;
+  font-weight: 400;
+  color: var(--text);
+}
+
+/* The result of a search: a check mark and a label in the accent colour. */
+add-feed-screen .status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 24px;
+  color: var(--accent);
+}
+add-feed-screen .status + p { margin-top: 8px; }
+/* A feed: its name, and its address under the name. A long address continues on the next
+   line. */
+add-feed-screen .name {
+  display: block;
+  font-weight: 500;
+  line-height: 1.25;
+}
+add-feed-screen .address {
+  display: block;
+  margin-top: 2px;
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+/* The row of one feed of a site with several feeds. A name that is longer than one line does
+   not touch the hairlines of its row. */
+add-feed-screen .choice {
+  min-height: 64px;
+  padding: 8px 0;
+}
+add-feed-screen .choice .text {
+  flex: 1;
+  min-width: 0;
+}
+add-feed-screen .choice svg { color: var(--text-secondary); }
+
+/* The feed that the app found: its logo, its name and its address, then the titles of its
+   latest articles. */
+add-feed-screen .feed {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+add-feed-screen .feed > div { min-width: 0; }
+add-feed-screen .feed .name {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+/* The logo beside the name of one feed is larger than the logo of a row. */
+:is(add-feed-screen, feed-edit-screen) .logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  font-size: 15px;
+}
+add-feed-screen .latest div {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 16px;
+  line-height: 1.3;
+  color: var(--text-secondary);
+}
+add-feed-screen .latest div:last-child { border-bottom: 0; }
+
+/* The feeds screen. */
+feeds-screen .heading { margin-bottom: 8px; }
+/* The heading of a category: its name on a strong rule, and its actions at the right. */
+feeds-screen .category {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 4px;
+  border-bottom: 1px solid var(--rule-strong);
+}
+feeds-screen .category h2 {
+  flex: 1;
+  margin: 0;
+}
+feeds-screen .category button {
+  min-height: 44px;
+  padding-left: 16px;
+  color: var(--accent);
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+}
+/* The row of a feed: its logo, its name, and a chevron at the right. The initial of a feed
+   without a logo is grey. */
+feeds-screen .row {
+  gap: 10px;
+  font-weight: 500;
+}
+feeds-screen .name { flex: 1; }
+feeds-screen span.logo { color: var(--text-read); }
+feeds-screen .row svg {
+  flex: none;
+  color: var(--text-secondary);
+}
+
+/* The screen of one feed. */
+/* The logo is at the left of the name. */
+feed-edit-screen .heading {
+  justify-content: flex-start;
+  margin-bottom: 10px;
+}
+feed-edit-screen .header h1 {
+  font-size: 28px;
+  line-height: 1.15;
+}
+feed-edit-screen .content { padding-bottom: 24px; }
+/* A long address continues on the next line. */
+feed-edit-screen .address {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--rule);
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+/* "Remove this feed" deletes data, so it has the error colour. */
+feed-edit-screen .button {
+  gap: 8px;
+  margin-top: 24px;
+  border-color: var(--error);
+  color: var(--error);
+}
+
+/* The settings screen. */
+settings-screen .content { padding-bottom: 24px; }
+settings-screen .section-heading { padding-top: 18px; }
+/* The rows of a section are a column, so each row has the full width. A row is a link, a button
+   or the label of a file field: its text at the left, its icon at the right. */
+settings-screen .rows {
+  display: flex;
+  flex-direction: column;
+}
+settings-screen .row {
+  min-height: 48px;
+  text-align: left;
+}
+settings-screen .row svg { flex: none; }
+/* The theme: its name at the left, and one button per choice in a frame at the right. The
+   button of the current choice is filled. */
+settings-screen .theme {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 60px;
+  font-size: 18px;
+}
+settings-screen [role="group"] {
+  display: flex;
+  border: 1px solid var(--text);
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+}
+settings-screen [role="group"] button {
+  min-width: 60px;
+  min-height: 44px;
+}
+settings-screen [role="group"] button:first-of-type { min-width: 66px; }
+settings-screen [aria-pressed="true"] {
+  background: var(--text);
+  color: var(--ground);
+}
+/* The colour set: a select with the look of the theme frame. The list of a select has the
+   background of the select, so the select has the ground. */
+settings-screen select {
+  height: 46px;
+  padding: 0 10px;
+  border: 1px solid var(--text);
+  border-radius: 0;
+  background: var(--ground);
+  color: var(--text);
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+}
+settings-screen .note {
+  margin: 8px 0 0;
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+/* A medium window (600 px or more) and a wide window (1024 px or more). The column keeps its
+   maximum width of 720 px. The space inside it increases with the window: the padding at the
+   sides and at the top, the height of the rows and the size of the text. The rule of the reader
+   bar and the rule above a footer end at the side padding, as the other rules do. `--side` is
+   the side padding. */
+@media (min-width: 600px) {
+  :root { --side: 40px; }
+  .header { padding: 20px var(--side) 0; }
+  .content { padding: 0 var(--side); }
+  .row { min-height: 48px; }
+  .section-heading { padding-top: 18px; }
+
+  home-screen .header { padding-top: 32px; }
+  home-screen .header h1 {
+    margin: 6px 0 10px;
+    font-size: 56px;
+  }
+  home-screen .lists .row {
+    min-height: 56px;
+    font-size: 22px;
+  }
+  home-screen footer { margin: 0 var(--side); }
+  home-screen footer > * { min-height: 64px; }
+
+  articles-screen .header h1 { font-size: 44px; }
+  articles-screen .tabs { margin-top: 8px; }
+  articles-screen .row {
+    gap: 20px;
+    padding: 16px 0;
+  }
+  articles-screen .title {
+    font-size: 22px;
+    line-height: 1.2;
+  }
+  articles-screen .thumbnail {
+    width: 96px;
+    height: 96px;
+  }
+
+  reader-screen header {
+    margin: 0 var(--side);
+    padding: 12px 0;
+  }
+  /* The icon of the last control has 11 px of space at its right: the margin puts the icon at
+     the end of the rule. */
+  reader-screen .controls { margin-right: -11px; }
+  reader-screen .empty { margin: 12px var(--side); }
+  reader-screen article { padding: 32px var(--side) 20px; }
+  reader-screen article > h1 {
+    margin-bottom: 14px;
+    font-size: 40px;
+  }
+  reader-screen .text {
+    margin-top: 24px;
+    font-size: 19px;
+  }
+  reader-screen .text :is(p, ul, ol, dl, blockquote, pre, table) { margin-bottom: 18px; }
+  reader-screen .text :is(h1, h2, h3, h4, h5, h6) {
+    margin-top: 30px;
+    font-size: 24px;
+  }
+  reader-screen .text :is(h3, h4, h5, h6) { font-size: 20px; }
+  reader-screen .text figure { margin: 24px 0; }
+  reader-screen footer {
+    margin: 0 var(--side);
+    padding: 16px 0 24px;
+  }
+  reader-screen footer a {
+    font-size: 22px;
+    line-height: 1.2;
+  }
+}
+@media (min-width: 1024px) {
+  :root { --side: 56px; }
+  .header { padding-top: 32px; }
+
+  home-screen .header { padding-top: 48px; }
+  home-screen .header h1 {
+    margin: 8px 0 12px;
+    font-size: 64px;
+  }
+
+  articles-screen .header h1 { font-size: 48px; }
+  articles-screen .row {
+    gap: 24px;
+    padding: 18px 0;
+  }
+
+  reader-screen header { padding-top: 20px; }
+  reader-screen article { padding-top: 48px; }
+  reader-screen article > h1 {
+    margin: 12px 0 16px;
+    font-size: 44px;
+  }
+  reader-screen .text {
+    margin-top: 28px;
+    font-size: 20px;
+  }
+  reader-screen .text :is(p, ul, ol, dl, blockquote, pre, table) { margin-bottom: 20px; }
+  reader-screen .text :is(h1, h2, h3, h4, h5, h6) {
+    margin-top: 32px;
+    font-size: 26px;
+  }
+  reader-screen .text :is(h3, h4, h5, h6) { font-size: 21px; }
+  reader-screen .text figure { margin: 28px 0; }
+  reader-screen footer { padding-bottom: 32px; }
+}

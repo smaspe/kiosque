@@ -1,0 +1,345 @@
+<!-- The add-feed screen. The user gives the address of a site or of a feed. The screen asks the
+ store `app` for the feeds at that address, shows the feed before the user adds it, and adds it
+ to the category that the user chooses. The way back and the end of an add go to the screen
+ that opened this one: the feeds screen, or the home screen. -->
+<header class="header">
+  <a class="back" :href="$store.app.route.from === 'feeds' ? '#/feeds' : '#/'">
+    <svg
+      aria-hidden="true"
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M15 5l-7 7 7 7" />
+    </svg>
+    <span x-text="$store.app.route.from === 'feeds' ? 'Feeds' : 'Kiosque'"></span>
+  </a>
+  <h1>Add a feed</h1>
+  <div class="double-rule"></div>
+</header>
+
+<main
+  class="content"
+  x-data="{
+    input: '',
+    // The state of the screen: 'form', 'searching', 'choose' (the site has several feeds),
+    // 'found' (one feed, before the user adds it) or 'error' (the address does not have a feed).
+    step: 'form',
+    // The number of the last search. The screen ignores the answer of an older search.
+    search: 0,
+    // The feeds of the site, `{ address, title }`, and the name of the site.
+    choices: [],
+    site: '',
+    // The feed of the state 'found', as `readFeed` of the store returns it.
+    feed: null,
+    // The value of the category control: the id of a category, '' for a feed without a
+    // category, or 'new' for a category that the user names in `categoryName`.
+    categoryId: '',
+    categoryName: '',
+    // True when the user asked to add a feed that the app already has.
+    duplicate: false,
+    // True when the last file that the user chose is not an OPML file.
+    notOpml: false,
+    get latest() {
+      return this.feed.items.toSorted((a, b) => (b.date ?? 0) - (a.date ?? 0)).slice(0, 3);
+    },
+    // The screen shows an address without its `http://` or `https://`.
+    short(address) {
+      return address.replace(/^https?:\/\//i, '');
+    },
+    // The route arrives on this screen: the screen is the empty form.
+    reset() {
+      this.search++;
+      this.input = '';
+      this.step = 'form';
+      this.notOpml = false;
+    },
+    // The screen that opened this one shows the new feeds.
+    leave() {
+      location.hash = $store.app.route.from === 'feeds' ? '#/feeds' : '#/';
+    },
+    // A file of another kind than OPML leaves the user on this screen, with the error. The
+    // field is empty afterwards, so the user can choose the same file again.
+    async importOpml(field) {
+      this.notOpml = !(await $store.app.importOpml(await field.files[0].text()));
+      field.value = '';
+      if (!this.notOpml) this.leave();
+    },
+    start() {
+      this.step = 'searching';
+      return ++this.search;
+    },
+    // One feed at the address opens the state 'found'. Several feeds open the list.
+    async find() {
+      const search = this.start();
+      const choices = await $store.app.discover(this.input);
+      if (search !== this.search) return;
+      if (choices.length === 1) return this.read(choices[0].address);
+      this.choices = choices;
+      this.site = this.short(this.input.trim()).split('/')[0];
+      this.step = choices.length ? 'choose' : 'error';
+    },
+    // The category control starts on the first category, as the home screen orders them.
+    async read(address) {
+      const search = this.start();
+      const feed = await $store.app.readFeed(address);
+      if (search !== this.search) return;
+      this.feed = feed;
+      this.categoryId = $store.app.home.categories[0]?.id ?? '';
+      this.categoryName = '';
+      this.duplicate = false;
+      this.step = feed ? 'found' : 'error';
+    },
+    // The app makes the new category only when it adds the feed: a feed that the app already
+    // has does not leave a category without a feed. The store refuses a name that contains only
+    // spaces: the feed stays without a category. The fetch of the articles of the new feed
+    // continues after the user leaves this screen.
+    async add() {
+      const { address, title, link, logo } = this.feed;
+      const named = this.categoryId === 'new';
+      const feed = await $store.app.addFeed({
+        address,
+        title,
+        link,
+        logo,
+        categoryId: named ? '' : this.categoryId,
+      });
+      this.duplicate = !feed;
+      if (!feed) return;
+      if (named) {
+        const category = await $store.app.addCategory(this.categoryName);
+        if (category) await $store.app.moveFeed(feed.id, category.id);
+      }
+      $store.app.fetchFeed(feed.id);
+      this.leave();
+    },
+  }"
+  x-init="$watch('$store.app.route', (route) => route.screen === 'add-feed' && reset())"
+>
+  <!-- The browser does not check the address: the user can type an address without `https://`,
+   and the app answers a text that is not an address with the error state. -->
+  <form novalidate @submit.prevent="find()">
+    <label for="feed-url">Address of a site or of a feed</label>
+    <input
+      id="feed-url"
+      type="url"
+      placeholder="example.com"
+      x-model="input"
+      :aria-invalid="step === 'error'"
+      :aria-describedby="step === 'error' && 'feed-error'"
+    />
+    <div id="feed-error" class="problem" role="alert" x-show="step === 'error'">
+      <svg
+        aria-hidden="true"
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M12 4l9 16H3z" />
+        <path d="M12 10v5M12 17.5v.5" />
+      </svg>
+      <div>
+        No feed at this address
+        <p>
+          Kiosque read the page and tried the usual feed addresses of a site. None of them is a
+          feed.
+        </p>
+      </div>
+    </div>
+    <button
+      class="button primary"
+      x-show="step !== 'choose' && step !== 'found'"
+      :disabled="step === 'searching'"
+      x-text="
+        step === 'searching'
+          ? 'Looking for the feed…'
+          : step === 'error'
+            ? 'Try again'
+            : 'Find the feed'
+      "
+    ></button>
+    <p x-show="step === 'error'">
+      Check the address. If the site shows a link named RSS or Atom, paste the address of that
+      link.
+    </p>
+  </form>
+
+  <div class="step idle" x-show="step === 'form' || step === 'searching'">
+    <p>
+      Paste the address of a site, and Kiosque looks for its feed. The address of the feed itself
+      also works.
+    </p>
+    <h2 class="section-heading">Or bring a list</h2>
+    <!-- The label opens the file chooser of the browser. -->
+    <label class="row">
+      Import an OPML file
+      <svg
+        aria-hidden="true"
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M12 20V9M7 13l5-5 5 5M5 4h14" />
+      </svg>
+      <input type="file" @change="importOpml($el)" />
+    </label>
+    <div class="import-result" role="alert" x-show="notOpml">
+      <svg
+        aria-hidden="true"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M12 4l9 16H3z" />
+        <path d="M12 10v5M12 17.5v.5" />
+      </svg>
+      This file is not an OPML file
+    </div>
+  </div>
+
+  <!-- The name of a feed and the title of an article are the text of another site, so the page
+   shows them as text. -->
+  <template x-if="step === 'choose'">
+    <div class="step">
+      <div class="label status" role="status">
+        <svg
+          aria-hidden="true"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M4 13l5 5L20 7" />
+        </svg>
+        <span x-text="`${choices.length} feeds found`"></span>
+      </div>
+      <p>This site has several feeds. Choose one.</p>
+      <h2 class="section-heading" x-text="`Feeds of ${site}`"></h2>
+      <!-- A feed that its site does not name shows its address only. -->
+      <template x-for="choice in choices" :key="choice.address">
+        <button class="row choice" type="button" @click="read(choice.address)">
+          <span class="text">
+            <span class="name" x-show="choice.title" x-text="choice.title"></span>
+            <span class="address" x-text="short(choice.address)"></span>
+          </span>
+          <svg
+            aria-hidden="true"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </template>
+    </div>
+  </template>
+
+  <template x-if="step === 'found'">
+    <form class="step" @submit.prevent="add()">
+      <div class="label status" role="status">
+        <svg
+          aria-hidden="true"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M4 13l5 5L20 7" />
+        </svg>
+        Feed found
+      </div>
+      <div class="feed">
+        <!-- The logo is the image of another site, so the page requests it at the relay. -->
+        <template x-if="feed.logo">
+          <img class="logo" :src="$store.app.relayAddress(feed.logo)" alt="" />
+        </template>
+        <template x-if="!feed.logo">
+          <span class="logo" aria-hidden="true" x-text="$store.app.initialsOf(feed.title)"></span>
+        </template>
+        <div>
+          <div class="name" x-text="feed.title"></div>
+          <div class="address" x-text="short(feed.address)"></div>
+        </div>
+      </div>
+
+      <h2 class="section-heading" x-show="latest.length">Latest articles</h2>
+      <div class="latest">
+        <template x-for="item in latest">
+          <div x-text="item.title"></div>
+        </template>
+      </div>
+
+      <label for="feed-category">Category</label>
+      <select id="feed-category" x-model="categoryId">
+        <template x-for="category in $store.app.home.categories" :key="category.id">
+          <option :value="category.id" x-text="category.name"></option>
+        </template>
+        <option value="">Uncategorised</option>
+        <option value="new">New category…</option>
+      </select>
+      <label for="feed-category-name" x-show="categoryId === 'new'">
+        Name of the new category
+      </label>
+      <!-- The browser does not submit the form while a new category does not have a name. -->
+      <input
+        id="feed-category-name"
+        x-show="categoryId === 'new'"
+        :required="categoryId === 'new'"
+        x-model="categoryName"
+      />
+
+      <div class="problem" role="alert" x-show="duplicate">
+        <svg
+          aria-hidden="true"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M12 4l9 16H3z" />
+          <path d="M12 10v5M12 17.5v.5" />
+        </svg>
+        <div>Kiosque already has this feed</div>
+      </div>
+      <button class="button primary">Add this feed</button>
+    </form>
+  </template>
+</main>

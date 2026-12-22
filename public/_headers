@@ -1,0 +1,12 @@
+# A script runs only when it is a file of this origin. A script that is written in the page
+# does not run, and a script from another origin does not run.
+#
+# 'unsafe-eval' is for Alpine, which runs each expression of the page and of the parts as code.
+#
+# The page does not load a plugin or an embedded object. A page of another site cannot show the
+# app in a frame. A form sends its data to this origin only.
+#
+# Cloudflare adds these headers to the files in public/. An answer of the Worker under /api
+# does not get them.
+/*
+  Content-Security-Policy: script-src 'self' 'unsafe-eval'; object-src 'none'; frame-ancestors 'none'; form-action 'self'

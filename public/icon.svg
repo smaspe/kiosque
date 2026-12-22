@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- The ground fills the square, and the K is inside the centre circle of 80% of the width,
+       so a mask of any shape keeps the whole letter. -->
+  <rect width="512" height="512" fill="#1F5A44"/>
+  <g fill="#F5F2EA">
+    <rect x="169" y="136" width="44" height="240"/>
+    <rect x="143" y="136" width="96" height="20"/>
+    <rect x="143" y="356" width="96" height="20"/>
+    <polygon points="213,258 301.5,156 331,156 213,292"/>
+    <rect x="283" y="136" width="66" height="20"/>
+    <polygon points="236,265.5 268.5,228.1 349,356 293,356"/>
+    <rect x="273" y="356" width="96" height="20"/>
+  </g>
+</svg>

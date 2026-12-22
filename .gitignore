@@ -9,8 +9,7 @@ node_modules/
 .env*
 
 # Personal settings of Claude Code, and its worktrees
-.claude/settings.local.json
-.claude/worktrees/
+.claude/
 
 # Logs and system files
 *.log

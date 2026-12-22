@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kiosque add a feed, no feed found</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{color:#1F5A44}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F5F2EA; color: #1B1B19; font-family: 'Newsreader', Georgia, serif; display: flex; flex-direction: column">
+
+<header style="padding: 8px 20px 0">
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; gap: 4px; min-height: 44px; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+Kiosque
+</a>
+<h1 style="margin: 0 0 8px; font-size: 36px; line-height: 1.1; font-weight: 600; letter-spacing: -0.01em">Add a feed</h1>
+<div style="height: 3px; border-top: 2px solid #1B1B19; border-bottom: 1px solid #1B1B19"></div>
+</header>
+
+<main style="flex: 1; padding: 0 20px; display: flex; flex-direction: column">
+<label for="feed-url" style="margin: 20px 0 6px; font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 500; color: #5F5C55">Address of a site or of a feed</label>
+<input id="feed-url" type="url" defaultValue="example.org/journal" aria-invalid="true" aria-describedby="feed-error" style="height: 48px; box-sizing: border-box; padding: 0 12px; border: 2px solid #9A3B2E; border-radius: 0; background: transparent; font-family: 'Newsreader', Georgia, serif; font-size: 18px; color: #1B1B19">
+
+<div id="feed-error" style="display: flex; gap: 10px; margin-top: 12px; color: #9A3B2E">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 2px"><path d="M12 4l9 16H3z"/><path d="M12 10v5M12 17.5v.5"/></svg>
+<div>
+<div style="font-size: 19px; line-height: 1.25; font-weight: 600">No feed at this address</div>
+<p style="margin: 4px 0 0; font-size: 16px; line-height: 1.45; color: #1B1B19">Kiosque read the page and tried the usual feed addresses of a site. None of them is a feed.</p>
+</div>
+</div>
+
+<button type="button" style="min-height: 48px; margin-top: 16px; background: #1F5A44; color: #F5F2EA; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600">Try again</button>
+<p style="margin: 16px 0 0; font-size: 16px; line-height: 1.45; color: #5F5C55">Check the address. If the site shows a link named RSS or Atom, paste the address of that link.</p>
+</main>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

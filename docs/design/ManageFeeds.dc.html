@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kiosque manage feeds and categories</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{color:#1F5A44}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F5F2EA; color: #1B1B19; font-family: 'Newsreader', Georgia, serif; display: flex; flex-direction: column">
+
+<header style="padding: 8px 20px 0">
+<a href="Settings.dc.html" style="display: inline-flex; align-items: center; gap: 4px; min-height: 44px; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+Settings
+</a>
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px">
+<h1 style="margin: 0; font-size: 36px; line-height: 1.1; font-weight: 600; letter-spacing: -0.01em">Feeds</h1>
+<button type="button" style="display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; border: 1px solid #1F5A44; color: #1F5A44; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+New category
+</button>
+</div>
+<div style="height: 3px; border-top: 2px solid #1B1B19; border-bottom: 1px solid #1B1B19"></div>
+</header>
+
+<main style="flex: 1; padding: 0 20px; display: flex; flex-direction: column">
+
+<div style="display: flex; align-items: center; min-height: 44px; margin-top: 4px; border-bottom: 1px solid #1B1B19; font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600">
+<h2 style="flex: 1; margin: 0; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase">News</h2>
+<button type="button" style="min-height: 44px; padding-left: 16px; color: #1F5A44">Rename</button>
+<button type="button" style="min-height: 44px; padding-left: 16px; color: #1F5A44">Delete</button>
+</div>
+<a href="FeedEdit.dc.html" style="display: flex; align-items: center; gap: 10px; min-height: 46px; border-bottom: 1px solid #D8D3C6; font-size: 18px; font-weight: 500">
+<span aria-hidden="true" style="flex: none; width: 24px; height: 24px; border-radius: 3px; background: #1B1B19; color: #F5F2EA; display: flex; align-items: center; justify-content: center; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600">G</span>
+<span style="flex: 1">The Guardian · World</span>
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5F5C55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+</a>
+<a href="FeedEdit.dc.html" style="display: flex; align-items: center; gap: 10px; min-height: 46px; border-bottom: 1px solid #D8D3C6; font-size: 18px; font-weight: 500">
+<span aria-hidden="true" style="flex: none; width: 24px; height: 24px; border-radius: 3px; background: #1F5A44; color: #F5F2EA; display: flex; align-items: center; justify-content: center; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600">24</span>
+<span style="flex: 1">France 24</span>
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5F5C55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+</a>
+<a href="FeedEdit.dc.html" style="display: flex; align-items: center; gap: 10px; min-height: 46px; border-bottom: 1px solid #D8D3C6; font-size: 18px; font-weight: 500">
+<span aria-hidden="true" style="flex: none; width: 24px; height: 24px; border-radius: 3px; background: #5F5C55; color: #F5F2EA; display: flex; align-items: center; justify-content: center; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600">fi</span>
+<span style="flex: 1">franceinfo</span>
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5F5C55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+</a>
+<a href="FeedEdit.dc.html" style="display: flex; align-items: center; gap: 10px; min-height: 46px; font-size: 18px; font-weight: 500">
+<span aria-hidden="true" style="flex: none; width: 24px; height: 24px; border-radius: 3px; background: #1B1B19; color: #F5F2EA; display: flex; align-items: center; justify-content: center; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600">L</span>
+<span style="flex: 1">The Local Germany</span>
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5F5C55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+</a>
+
+<div style="display: flex; align-items: center; min-height: 44px; margin-top: 4px; border-bottom: 1px solid #1B1B19; font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600">
+<h2 style="flex: 1; margin: 0; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase">Tech</h2>
+<button type="button" style="min-height: 44px; padding-left: 16px; color: #1F5A44">Rename</button>
+<button type="button" style="min-height: 44px; padding-left: 16px; color: #1F5A44">Delete</button>
+</div>
+<a href="FeedEdit.dc.html" style="display: flex; align-items: center; gap: 10px; min-height: 46px; font-size: 18px; font-weight: 500">
+<span aria-hidden="true" style="flex: none; width: 24px; height: 24px; border-radius: 3px; background: #5F5C55; color: #F5F2EA; display: flex; align-items: center; justify-content: center; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600">A</span>
+<span style="flex: 1">Ars Technica</span>
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5F5C55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+</a>
+
+<div style="display: flex; align-items: center; min-height: 44px; margin-top: 4px; border-bottom: 1px solid #1B1B19; font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600">
+<h2 style="flex: 1; margin: 0; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase">Vancouver</h2>
+<button type="button" style="min-height: 44px; padding-left: 16px; color: #1F5A44">Rename</button>
+<button type="button" style="min-height: 44px; padding-left: 16px; color: #1F5A44">Delete</button>
+</div>
+<a href="FeedEdit.dc.html" style="display: flex; align-items: center; gap: 10px; min-height: 46px; font-size: 18px; font-weight: 500">
+<span aria-hidden="true" style="flex: none; width: 24px; height: 24px; border-radius: 3px; background: #1F5A44; color: #F5F2EA; display: flex; align-items: center; justify-content: center; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600">GS</span>
+<span style="flex: 1">The Georgia Straight</span>
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5F5C55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+</a>
+
+<div style="display: flex; align-items: center; min-height: 44px; margin-top: 4px; border-bottom: 1px solid #1B1B19; font-family: 'Inter', sans-serif">
+<h2 style="flex: 1; margin: 0; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase">Uncategorised</h2>
+</div>
+<a href="FeedEdit.dc.html" style="display: flex; align-items: center; gap: 10px; min-height: 46px; font-size: 18px; font-weight: 500">
+<span aria-hidden="true" style="flex: none; width: 24px; height: 24px; box-sizing: border-box; border: 1px solid #6F6B63; border-radius: 3px; color: #6F6B63; display: flex; align-items: center; justify-content: center; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600">x</span>
+<span style="flex: 1">xkcd</span>
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5F5C55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+</a>
+
+</main>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

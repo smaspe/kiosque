@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Kiosque</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+
+    <!-- The theme. The script is a file, because the policy in `_headers` does not run a
+     script that is written in the page. -->
+    <script src="first.js"></script>
+    <link rel="stylesheet" href="kiosque.css" />
+
+    <script type="module" src="app.js"></script>
+  </head>
+
+  <!-- A tag is a file in parts/: <add-feed-screen> is parts/add-feed.html. Every screen is in
+   the page. `data-screen` is the screen of the route, and kiosque.css shows that screen only. -->
+  <body x-data x-cloak :data-screen="$store.app.route.screen">
+    <home-screen></home-screen>
+    <articles-screen></articles-screen>
+    <reader-screen></reader-screen>
+    <add-feed-screen></add-feed-screen>
+    <feeds-screen></feeds-screen>
+    <feed-edit-screen></feed-edit-screen>
+    <settings-screen></settings-screen>
+
+    <!-- The undo of the last action, on every screen. The line is over the content at the
+     bottom of the window, so the content does not move when it comes and goes. -->
+    <div class="undo" role="status" x-show="$store.app.undo">
+      <span x-text="$store.app.undo?.text"></span>
+      <button type="button" @click="$store.app.undoLast()">Undo</button>
+    </div>
+
+    <!-- The page does not reload by itself: the user can be in the middle of an article. The
+     undo line has the same place, and it goes first because its time is short. -->
+    <div class="renewed" role="status" x-show="$store.renewed && !$store.app.undo">
+      <span>A new version is ready</span>
+      <button type="button" @click="location.reload()">Reload</button>
+      <button type="button" @click="$store.renewed = false">Later</button>
+    </div>
+  </body>
+</html>

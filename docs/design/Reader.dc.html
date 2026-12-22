@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kiosque reader view</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{color:#1F5A44}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 1560px; box-sizing: border-box; background: #F5F2EA; color: #1B1B19; font-family: 'Newsreader', Georgia, serif; display: flex; flex-direction: column">
+
+<header style="display: flex; justify-content: space-between; align-items: center; padding: 8px 8px 8px 20px; border-bottom: 1px solid #D8D3C6">
+<a href="Articles.dc.html" style="display: inline-flex; align-items: center; gap: 4px; min-height: 44px; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+News
+</a>
+<div style="display: flex">
+<button type="button" aria-label="Save" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 4h12v17l-6-4-6 4z"/></svg>
+</button>
+<button type="button" aria-label="Mark as unread" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="6"/></svg>
+</button>
+<button type="button" aria-label="Open the original page" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>
+</button>
+</div>
+</header>
+
+<article style="flex: 1; padding: 20px 24px 0">
+<div style="font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #1F5A44">The Guardian · World</div>
+<h1 style="margin: 10px 0 12px; font-size: 33px; line-height: 1.12; font-weight: 600; letter-spacing: -0.01em">Night trains return, one sleeper carriage at a time</h1>
+<p style="margin: 0 0 16px; font-size: 19px; line-height: 1.4; font-style: italic; color: #5F5C55">After years of cancelled routes, the overnight services are back on the timetable, and the platforms fill up again at midnight.</p>
+
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-top: 1px solid #1B1B19; border-bottom: 1px solid #D8D3C6; font-family: 'Inter', sans-serif; font-size: 12px; color: #5F5C55">
+<span>Sample article · 5 min read</span>
+<span style="display: flex; align-items: center; gap: 6px">
+<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+Available offline
+</span>
+</div>
+
+<figure style="margin: 20px 0">
+<svg role="img" aria-label="A sleeper train at a night platform" viewBox="0 0 342 190" style="display: block; width: 100%">
+<rect width="342" height="190" fill="#1F3A30"/>
+<circle cx="282" cy="42" r="16" fill="#F5F2EA"/>
+<circle cx="60" cy="30" r="1.5" fill="#F5F2EA"/><circle cx="120" cy="52" r="1.5" fill="#F5F2EA"/><circle cx="190" cy="24" r="1.5" fill="#F5F2EA"/><circle cx="232" cy="70" r="1.5" fill="#F5F2EA"/>
+<path d="M0 118 L70 92 L130 110 L210 84 L290 108 L342 96 V150 H0 Z" fill="#183027"/>
+<rect x="-10" y="104" width="262" height="42" rx="6" fill="#0F1F19"/>
+<rect x="14" y="114" width="26" height="14" fill="#F5F2EA"/><rect x="52" y="114" width="26" height="14" fill="#F5F2EA"/><rect x="90" y="114" width="26" height="14" fill="#F5F2EA" opacity="0.35"/><rect x="128" y="114" width="26" height="14" fill="#F5F2EA"/><rect x="166" y="114" width="26" height="14" fill="#F5F2EA" opacity="0.35"/><rect x="204" y="114" width="26" height="14" fill="#F5F2EA"/>
+<rect y="150" width="342" height="40" fill="#0F1F19"/>
+<rect y="150" width="342" height="2" fill="#F5F2EA" opacity="0.5"/>
+<rect x="300" y="86" width="2" height="64" fill="#F5F2EA" opacity="0.7"/><circle cx="301" cy="84" r="5" fill="#F5F2EA"/>
+</svg>
+<figcaption style="margin-top: 8px; font-family: 'Inter', sans-serif; font-size: 12px; line-height: 1.4; color: #5F5C55">The last departure of the evening waits at the platform.</figcaption>
+</figure>
+
+<p style="margin: 0 0 16px; font-size: 18px; line-height: 1.6"><span style="float: left; padding: 6px 8px 0 0; font-size: 62px; line-height: 0.8; font-weight: 600; color: #1F5A44">T</span>he platform is almost empty at ten to midnight. A conductor checks a paper list, a couple shares a sandwich on a bench, and the long carriages wait with their blinds half down. Nobody here is in a hurry. That is the point of the journey.</p>
+<p style="margin: 0 0 16px; font-size: 18px; line-height: 1.6">A sleeper carriage is a small hotel that moves. You get a bunk, a blanket and a reading lamp, and in the morning you get a different city. For years the timetable had less and less room for that idea. Now the departures board lists it again.</p>
+<h2 style="margin: 28px 0 8px; font-size: 22px; line-height: 1.2; font-weight: 600">A slower clock</h2>
+<p style="margin: 0 0 16px; font-size: 18px; line-height: 1.6">Travellers give the same reasons. The trip costs a night that they would spend asleep anyway. The station is in the middle of town at both ends. And there is time to read, which is the one thing a short flight never has.</p>
+<div aria-hidden="true" style="width: 8px; height: 8px; margin-top: 20px; background: #1F5A44"></div>
+</article>
+
+<footer style="padding: 16px 24px 20px; border-top: 1px solid #1B1B19">
+<div style="font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5F5C55">Next in News</div>
+<a href="Reader.dc.html" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 56px; margin-top: 4px">
+<span style="font-size: 19px; line-height: 1.22; font-weight: 600">Les kiosques à journaux reviennent dans les villes moyennes</span>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M9 5l7 7-7 7"/></svg>
+</a>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1560}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

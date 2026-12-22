@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kiosque icon C, the kiosk</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 480px; height: 640px; box-sizing: border-box; background: #D8D3C6; color: #1B1B19; font-family: 'Inter', sans-serif; display: flex; flex-direction: column">
+
+<svg aria-hidden="true" width="0" height="0" style="position: absolute">
+<defs>
+<symbol id="kiosque-icon-c" viewBox="0 0 512 512">
+<rect width="512" height="512" fill="#1F5A44"/>
+<g fill="#F5F2EA">
+<circle cx="256" cy="116" r="9"/>
+<rect x="252" y="122" width="8" height="16"/>
+<path d="M176 188a80 52 0 0 1 160 0z"/>
+<path d="M150 198H362L380 232a20.67 14 0 0 1-41.33 0a20.67 14 0 0 1-41.33 0a20.67 14 0 0 1-41.33 0a20.67 14 0 0 1-41.33 0a20.67 14 0 0 1-41.33 0a20.67 14 0 0 1-41.35 0z"/>
+<path fill-rule="evenodd" d="M164 258H348V380H164zM192 280V332H320V280z"/>
+<rect x="150" y="380" width="212" height="16"/>
+</g>
+</symbol>
+</defs>
+</svg>
+
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 36px; padding: 40px">
+<div style="width: 240px; height: 240px; border-radius: 54px; overflow: hidden">
+<svg role="img" aria-label="Kiosque icon C" width="240" height="240" style="display: block"><use href="#kiosque-icon-c"/></svg>
+</div>
+<div style="display: flex; align-items: flex-end; gap: 28px">
+<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 8px">
+<div style="width: 96px; height: 96px; border-radius: 50%; overflow: hidden"><svg aria-hidden="true" width="96" height="96" style="display: block"><use href="#kiosque-icon-c"/></svg></div>
+<figcaption style="font-size: 11px; font-weight: 500">Circle</figcaption>
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 8px">
+<div style="width: 96px; height: 96px; border-radius: 26px; overflow: hidden"><svg aria-hidden="true" width="96" height="96" style="display: block"><use href="#kiosque-icon-c"/></svg></div>
+<figcaption style="font-size: 11px; font-weight: 500">Rounded</figcaption>
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 8px">
+<div style="width: 48px; height: 48px; border-radius: 11px; overflow: hidden"><svg aria-hidden="true" width="48" height="48" style="display: block"><use href="#kiosque-icon-c"/></svg></div>
+<figcaption style="font-size: 11px; font-weight: 500">48 px</figcaption>
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 8px">
+<div style="width: 24px; height: 24px; border-radius: 5px; overflow: hidden"><svg aria-hidden="true" width="24" height="24" style="display: block"><use href="#kiosque-icon-c"/></svg></div>
+<figcaption style="font-size: 11px; font-weight: 500">24 px</figcaption>
+</figure>
+</div>
+</div>
+
+<div style="background: #262722; color: #E8E4D8; padding: 24px 0 20px; display: flex; flex-direction: column; align-items: center; gap: 8px">
+<div style="width: 64px; height: 64px; border-radius: 50%; overflow: hidden"><svg aria-hidden="true" width="64" height="64" style="display: block"><use href="#kiosque-icon-c"/></svg></div>
+<span style="font-size: 12px; font-weight: 500">Kiosque</span>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":480,"height":640}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

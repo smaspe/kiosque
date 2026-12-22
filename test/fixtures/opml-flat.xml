@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+  <head>
+    <title>Example subscriptions</title>
+    <dateCreated>Thu, 17 Dec 2026 09:00:00 GMT</dateCreated>
+  </head>
+  <body>
+    <outline type="rss" text="The Example Local" title="The Example Local" xmlUrl="https://feeds.example.org/local" htmlUrl="https://www.example.org/local/"/>
+    <outline type="rss" text="  Exemple 24 - Actualités  " xmlUrl="  https://www.example.org/fr/rss?edition=fr&amp;format=xml  " htmlUrl=" https://www.example.org/fr/ "/>
+    <outline type="rss" text="Text of the outline" title="Example Technica" xmlUrl="https://example.org/technica/feed"/>
+  </body>
+</opml>

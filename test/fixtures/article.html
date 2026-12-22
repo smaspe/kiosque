@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>The harbour ferry gets a second boat | The Example Courier</title>
+    <meta name="description" content="An invented town doubles its ferry service." />
+    <link rel="stylesheet" href="/assets/site.css" />
+    <style>
+      body { font-family: serif; }
+    </style>
+    <script src="https://tracker.example.org/count.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a href="/">The Example Courier</a>
+      <nav>
+        <ul>
+          <li><a href="/news">Courier news section</a></li>
+          <li><a href="/sport">Courier sport section</a></li>
+          <li><a href="/weather">Courier weather section</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <article>
+        <h1>The harbour ferry gets a second boat</h1>
+        <p class="byline">By an invented reporter</p>
+
+        <p>
+          The ferry of an invented harbour town carries more people than ever, and the council
+          decided on Thursday to buy a second boat. The decision ends a debate that started two
+          winters ago, when the only boat stayed in the dock for six weeks.
+        </p>
+
+        <figure>
+          <img src="images/ferry.jpg" alt="The ferry at the quay" width="1200" height="800" />
+          <figcaption>The old ferry at the north quay. Photo: an invented photographer</figcaption>
+        </figure>
+
+        <p onclick="window.hacked = 'onclick'">
+          The new boat is smaller than the old one, but it is faster, and it does not need a
+          crew of four. The town expects that a crossing takes nine minutes instead of fourteen,
+          according to <a href="/archive/2025/ferry-report.html">a report of last year</a>.
+        </p>
+
+        <script>
+          window.hacked = "script";
+        </script>
+
+        <h2>What the passengers say</h2>
+
+        <div x-data="{ open: true }" x-init="window.hacked = 'x-init'">
+          <p>
+            Most of the passengers who spoke to the Courier on the quay were happy about the
+            news, although some of them said that the price of a ticket is the real problem. A
+            teacher, who crosses the harbour twice a day, said that she waited for this boat
+            for years.
+          </p>
+        </div>
+
+        <p style="position: fixed; top: 0; left: 0; width: 100%; height: 100%">
+          A fisherman said that the harbour is already full, and that a second ferry leaves
+          less room for the small boats. The council answered that the new timetable keeps the
+          early morning free, when the fishing boats go out.
+        </p>
+
+        <img
+          src="/media/timetable-640.png"
+          srcset="/media/timetable-640.png 640w, /media/timetable-1280.png 1280w"
+          sizes="(max-width: 640px) 100vw, 640px"
+          alt="The new timetable"
+        />
+
+        <h2>What happens next</h2>
+
+        <p>
+          The boat arrives in the spring, if the shipyard of a neighbouring invented town
+          finishes the work on time. Until then, the old ferry runs as usual, and
+          <span @click="window.hacked = '@click'" :class="window.hacked = ':class'">the
+          timetable does not change</span>. The first crossing of the new boat is free for
+          everyone, the mayor promised.
+        </p>
+
+        <iframe src="https://ads.example.org/frame.html" width="300" height="250"></iframe>
+
+        <p>
+          The Courier follows the story, and readers can write to
+          <a href="mailto:harbour@example.org">the harbour desk</a> with their questions.
+        </p>
+      </article>
+
+      <aside class="sidebar">
+        <h3>Most read on the Courier</h3>
+        <ul>
+          <li><a href="/news/1">An invented bridge closes for repairs</a></li>
+          <li><a href="/news/2">The lighthouse keeper retires</a></li>
+        </ul>
+      </aside>
+    </main>
+
+    <footer class="site-footer">
+      <p>Imprint of the Example Courier, 1 Invented Street</p>
+      <a href="/privacy">Courier privacy notice</a>
+    </footer>
+  </body>
+</html>

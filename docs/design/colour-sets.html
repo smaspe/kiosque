@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kiosque — colour sets</title>
+    <style>
+      /* The fonts of the app, with the same ascent of Newsreader as kiosque.css. */
+      @font-face {
+        font-family: "Newsreader"; font-weight: 400 600;
+        ascent-override: 97.5%; descent-override: 26%;
+        src: url(../../public/vendor/newsreader-latin.woff2) format("woff2");
+      }
+      @font-face {
+        font-family: "Inter"; font-weight: 400 600;
+        src: url(../../public/vendor/inter-latin.woff2) format("woff2");
+      }
+      body {
+        margin: 0;
+        padding: 24px;
+        background: #8d8d8d;
+        font-family: "Inter", sans-serif;
+      }
+      h1 { margin: 0 0 4px; font-size: 20px; }
+      body > p { margin: 0 0 24px; font-size: 13px; }
+      .set { margin-bottom: 32px; }
+      .set h2 { margin: 0 0 2px; font-size: 15px; }
+      .set > p { margin: 0 0 10px; font-size: 12px; }
+      .pair { display: flex; flex-wrap: wrap; gap: 16px; }
+
+      /* One card is a piece of the app in one colour set. The names of the variables are the
+         names of kiosque.css. */
+      .card {
+        width: 335px;
+        padding: 16px 20px 14px;
+        background: var(--ground);
+        color: var(--text);
+        font-family: "Newsreader", Georgia, serif;
+      }
+      .label {
+        font-family: "Inter", sans-serif;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .dateline { display: flex; justify-content: space-between; color: var(--text-secondary); }
+      .card h3 { margin: 2px 0 6px; font-size: 40px; font-weight: 600; line-height: 1.1; }
+      .double-rule { height: 3px; border-top: 2px solid var(--rule-strong); border-bottom: 1px solid var(--rule-strong); }
+      .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        min-height: 46px;
+        border-bottom: 1px solid var(--rule);
+        font-size: 18px;
+        font-weight: 500;
+      }
+      .row.all-read { color: var(--text-read); font-weight: 400; }
+      .count { font-family: "Inter", sans-serif; font-size: 14px; font-weight: 600; color: var(--accent); }
+      .note { font-family: "Inter", sans-serif; font-size: 12px; }
+      .failed { font-family: "Inter", sans-serif; font-size: 12px; font-weight: 600; color: var(--error); }
+      .heading { margin-top: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--rule-strong); display: flex; justify-content: space-between; color: var(--text-secondary); }
+      .article { padding: 12px 0; border-bottom: 1px solid var(--rule); }
+      .article .label { display: flex; align-items: center; gap: 8px; }
+      .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+      .feed-name { color: var(--accent); }
+      .age { font-weight: 500; color: var(--text-secondary); }
+      .title { margin-top: 6px; font-size: 19px; font-weight: 600; line-height: 1.22; }
+      .excerpt { margin-top: 4px; font-size: 15px; line-height: 1.4; color: var(--text-secondary); }
+      .article.read, .article.read .feed-name { color: var(--text-read); }
+      .article.read .title { font-weight: 400; }
+      .button {
+        margin-top: 12px;
+        padding: 12px;
+        background: var(--accent);
+        color: var(--ground);
+        font-family: "Inter", sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        text-align: center;
+      }
+      .ratios { margin-top: 10px; font-family: "Inter", sans-serif; font-size: 10px; color: var(--text-secondary); }
+    </style>
+  </head>
+  <body>
+    <h1>Kiosque — colour sets</h1>
+    <p>
+      The first set is the set of the app. Each card shows the light and the dark values. The line
+      at the bottom of a card gives the contrast of each colour against the ground (4.5 is the
+      minimum for text).
+    </p>
+    <main></main>
+
+    <script>
+      // ground, text, text-secondary, text-read, rule, rule-strong, accent, error
+      const SETS = [
+        ["Kiosque (the app today)", "Newsprint and the dark green of a kiosk.",
+          ["#f5f2ea", "#1b1b19", "#5f5c55", "#6f6b63", "#d8d3c6", "#1b1b19", "#1f5a44", "#9a3b2e"],
+          ["#262722", "#e8e4d8", "#b3ae9f", "#a29e91", "#3e3f38", "#6b6c63", "#8ccbae", "#e39a8c"]],
+        ["Presse", "Cooler paper and the blue of printing ink.",
+          ["#f4f3ee", "#17191d", "#575b63", "#6a6e76", "#d5d6d0", "#17191d", "#1d4a7a", "#9a3b2e"],
+          ["#23262b", "#e4e6ea", "#adb2ba", "#9a9fa8", "#3a3e45", "#666b74", "#93b9e6", "#e39a8c"]],
+        ["Bordeaux", "Warm paper and a wine red. The error colour is amber, so it is not the accent.",
+          ["#f6f1ea", "#1d1a18", "#615a53", "#716a62", "#dcd3c6", "#1d1a18", "#7a2434", "#7d5200"],
+          ["#282423", "#eae3da", "#b6ada2", "#a59c92", "#423c39", "#70675f", "#e3a0a8", "#e0b45c"]],
+        ["Ardoise", "Slate grey paper and a burnt ochre.",
+          ["#eef0ee", "#1a1c1c", "#585d5c", "#666b6a", "#d0d4d1", "#1a1c1c", "#8a4b12", "#9a2e3b"],
+          ["#242727", "#e2e6e3", "#abb1ae", "#999f9c", "#3b3f3e", "#676c6a", "#e2b071", "#e8949c"]],
+        ["Encre", "White paper, black ink, and an aubergine accent. The strongest contrast.",
+          ["#fbfaf7", "#111111", "#555555", "#6b6b6b", "#dddbd5", "#111111", "#4a2f6b", "#9a3b2e"],
+          ["#25252a", "#ececec", "#b0b0b3", "#9c9ca0", "#38383b", "#68686c", "#c3aee6", "#e39a8c"]],
+      ];
+      const NAMES = ["ground", "text", "text-secondary", "text-read", "rule", "rule-strong", "accent", "error"];
+
+      const luminance = (hex) => {
+        const [r, g, b] = [1, 3, 5]
+          .map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+          .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      const contrast = (a, b) => {
+        const [high, low] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+        return ((high + 0.05) / (low + 0.05)).toFixed(1);
+      };
+
+      const card = (colours) => {
+        const style = colours.map((colour, i) => `--${NAMES[i]}: ${colour}`).join("; ");
+        const ratios = ["text", "text-secondary", "text-read", "accent", "error"]
+          .map((name) => `${name} ${contrast(colours[0], colours[NAMES.indexOf(name)])}`)
+          .join(" · ");
+        return `<div class="card" style="${style}">
+          <div class="label dateline"><span>Friday 18 December</span><span>Updated 15:43</span></div>
+          <h3>Kiosque</h3>
+          <div class="double-rule"></div>
+          <div class="label heading"><span>News</span><span>79</span></div>
+          <div class="row"><span>The Local Germany</span><span class="count">25</span></div>
+          <div class="row all-read"><span>Ars Technica</span><span class="note">all read</span></div>
+          <div class="row"><span>France 24</span><span class="failed">⚠ Fetch failed</span></div>
+          <div class="article">
+            <div class="label"><span class="dot"></span><span class="feed-name">The Guardian</span><span class="age">12 min ago</span></div>
+            <div class="title">Harbour ferry returns after two years of repairs</div>
+            <div class="excerpt">The first crossing left at dawn with forty passengers.</div>
+          </div>
+          <div class="article read">
+            <div class="label"><span class="feed-name">The Guardian</span><span class="age">3 h ago</span></div>
+            <div class="title">City council votes on the new tram line</div>
+          </div>
+          <div class="button">Add this feed</div>
+          <div class="ratios">${ratios}<br>${colours.join(" ")}</div>
+        </div>`;
+      };
+
+      document.querySelector("main").innerHTML = SETS.map(
+        ([name, text, light, dark]) =>
+          `<section class="set"><h2>${name}</h2><p>${text}</p>
+           <div class="pair">${card(light)}${card(dark)}</div></section>`,
+      ).join("");
+    </script>
+  </body>
+</html>

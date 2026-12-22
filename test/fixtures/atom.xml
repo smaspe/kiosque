@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+  <title>The Example Journal</title>
+  <subtitle>Invented notes</subtitle>
+  <link rel="self" type="application/atom+xml" href="https://example.org/journal/feed.atom"/>
+  <link rel="alternate" type="text/html" href="https://example.org/journal/"/>
+  <id>tag:example.org,2026:journal</id>
+  <updated>2026-12-17T10:00:00Z</updated>
+  <icon>https://example.org/favicon.ico</icon>
+  <logo>https://example.org/journal/logo.png</logo>
+  <entry>
+    <title>A walk around an invented lake</title>
+    <link rel="replies" type="text/html" href="https://example.org/journal/lake#comments"/>
+    <link href="https://example.org/journal/lake"/>
+    <id>tag:example.org,2026:journal/lake</id>
+    <published>2026-12-17T09:30:00+01:00</published>
+    <updated>2026-12-17T10:00:00Z</updated>
+    <summary>The path is six kilometres long.</summary>
+    <content type="html">&lt;p&gt;The path around the lake is &lt;em&gt;six&lt;/em&gt; kilometres long.&lt;/p&gt;</content>
+    <media:thumbnail url="https://example.org/journal/lake-320.jpg" width="320" height="180"/>
+  </entry>
+  <entry>
+    <title>A list of invented birds</title>
+    <link rel="alternate" type="text/html" href="https://example.org/journal/birds"/>
+    <id>tag:example.org,2026:journal/birds</id>
+    <updated>2026-12-15T18:45:12Z</updated>
+    <summary type="html">&lt;p&gt;None of these birds exist.&lt;/p&gt;</summary>
+  </entry>
+</feed>
