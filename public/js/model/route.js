@@ -24,3 +24,10 @@ export const routeOf = (hash) => {
   }
   return { screen: "home" };
 };
+
+// The entry of the history that the way up to the screen at `hash` goes back to: the last entry
+// before the current one that shows this screen, or undefined. `entries` and `index` are those
+// of the Navigation API. The address of the first page of the app does not have a hash, and it
+// shows the home screen.
+export const upEntry = (entries, index, hash) =>
+  entries.slice(0, index).findLast((entry) => (new URL(entry.url).hash || "#/") === hash);

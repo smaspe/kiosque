@@ -29,7 +29,7 @@ test("the body and the content type pass unchanged", async (t) => {
   assert.deepEqual(new Uint8Array(await response.arrayBuffer()), bytes);
 });
 
-test("the content type is the only header of the remote site that passes", async (t) => {
+test("the content type and the cache control are the only headers of the remote site that pass", async (t) => {
   // The relay adds the `sandbox` policy itself.
   const { answer } = ask(
     t,
@@ -48,10 +48,62 @@ test("the content type is the only header of the remote site that passes", async
   assert.deepEqual(
     [...response.headers],
     [
+      ["cache-control", "max-age=600"],
       ["content-security-policy", "sandbox"],
       ["content-type", "application/rss+xml; charset=ISO-8859-1"],
     ],
   );
+});
+
+test("an answer can be stored for 5 minutes or more", async (t) => {
+  const FIVE_MINUTES = "public, max-age=300";
+  for (const [remote, relayed] of [
+    [null, FIVE_MINUTES],
+    ["public, max-age=15", FIVE_MINUTES],
+    ["max-age=60, stale-if-error=864000, private", FIVE_MINUTES],
+    ["no-cache, private", FIVE_MINUTES],
+    ["no-store", FIVE_MINUTES],
+    // A shared cache reads `s-maxage` before `max-age`.
+    ["max-age=3600, s-maxage=0", FIVE_MINUTES],
+    ["max-age=0, s-maxage=3600", "max-age=0, s-maxage=3600"],
+    ["public, max-age=300", "public, max-age=300"],
+    ["Max-Age=3600", "Max-Age=3600"],
+  ]) {
+    const headers = remote ? { "cache-control": remote } : {};
+    const { answer } = ask(t, relayAddress(FEED), async () => new Response("<rss/>", { headers }));
+    assert.equal((await answer).headers.get("cache-control"), relayed, String(remote));
+  }
+});
+
+test("a page can be stored for 1 hour or more", async (t) => {
+  for (const [remote, relayed] of [
+    [null, "public, max-age=3600"],
+    ["public, max-age=300", "public, max-age=3600"],
+    ["public, max-age=7200", "public, max-age=7200"],
+  ]) {
+    const headers = { "content-type": "text/html; charset=utf-8" };
+    if (remote) headers["cache-control"] = remote;
+    const { answer } = ask(t, relayAddress(FEED), async () => new Response("<p>", { headers }));
+    assert.equal((await answer).headers.get("cache-control"), relayed, String(remote));
+  }
+});
+
+test("no cache stores a refusal of the relay or an error of the remote site", async (t) => {
+  const remoteError = async () =>
+    new Response("gone", { status: 404, headers: { "cache-control": "max-age=600" } });
+  const unreachable = async () => {
+    throw new TypeError("fetch failed");
+  };
+  for (const [status, path, remote, headers] of [
+    [404, relayAddress(FEED), remoteError, fromThePage],
+    [502, relayAddress(FEED), unreachable, fromThePage],
+    [403, relayAddress(FEED), remoteError, {}],
+    [400, "/api/fetch", remoteError, fromThePage],
+  ]) {
+    const response = await ask(t, path, remote, { headers }).answer;
+    assert.equal(response.status, status);
+    assert.equal(response.headers.get("cache-control"), "no-store", String(status));
+  }
 });
 
 test("a remote page that the reader opens from the relay cannot run a script", async (t) => {

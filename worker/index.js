@@ -3,8 +3,25 @@
 //
 // wrangler.jsonc runs the Worker first only for /api/*. A request for a static file does not
 // reach this code. A request for a path without a file does, and it gets a 404.
+//
+// The cache of Cloudflare in front of this Worker and the cache of the browser both read the
+// `Cache-Control` of an answer. A stored answer goes to a later request without a run of this
+// code.
 
-const refuse = (status) => new Response(null, { status });
+// The cache does not compare `Sec-Fetch-Site`, so a stored 403 can go to the app's own page.
+const refuse = (status) =>
+  new Response(null, { status, headers: { "cache-control": "no-store" } });
+
+// The `Cache-Control` of an answer: the one of the remote site when it allows a shared cache to
+// store the answer for the minimum time or more, and the minimum time in every other case. The
+// minimum is 1 hour for a page, because an article changes rarely, and 5 minutes for a feed or
+// an image. The remote site does not get any cookie, so its answer is not about one reader,
+// also with `private`.
+const cacheControl = (remote, type) => {
+  const minimum = /^text\/html/i.test(type) ? 3600 : 300;
+  const [, seconds] = /s-maxage=(\d+)/i.exec(remote) ?? /max-age=(\d+)/i.exec(remote) ?? [];
+  return seconds >= minimum ? remote : `public, max-age=${minimum}`;
+};
 
 export default {
   async fetch(request) {
@@ -36,14 +53,21 @@ export default {
     }
 
     // The body is a stream of bytes, so a feed, a page and an image each pass unchanged. The
-    // content type is the only header that passes: a `Set-Cookie` of the remote site must not
-    // become a cookie of this site.
+    // content type and the cache control are the only headers that pass: a `Set-Cookie` of the
+    // remote site must not become a cookie of this site.
+    //
+    // An error is not stored, so the next request can get the answer.
     //
     // A link in an article can point to this route, and a reader who follows it opens the
     // remote page at an address of this site. `sandbox` makes the browser open that page
     // without scripts and without access to the data of this site.
-    const headers = new Headers({ "content-security-policy": "sandbox" });
     const type = response.headers.get("content-type");
+    const headers = new Headers({
+      "content-security-policy": "sandbox",
+      "cache-control": response.ok
+        ? cacheControl(response.headers.get("cache-control"), type)
+        : "no-store",
+    });
     if (type) headers.set("content-type", type);
     return new Response(response.body, { status: response.status, headers });
   },

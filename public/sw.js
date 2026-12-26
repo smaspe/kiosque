@@ -38,6 +38,7 @@ const FILES = [
   "/parts/reader.html",
   "/parts/settings.html",
   "/vendor/alpinejs-3.17.0.js",
+  "/vendor/alpinejs-sort-3.17.0.js",
   "/vendor/dompurify-3.5.1.js",
   "/vendor/readability-0.6.0.js",
   "/vendor/inter-latin.woff2",
@@ -130,8 +131,8 @@ const isImage = (response) =>
 
 // For a request to the relay. The address of an image names that image, so the stored copy
 // answers every later request for the address, with or without a network. Every other answer
-// (a feed, an article page, an error) comes from the network and is not stored: the page
-// stores what it reads from a feed and from an article page in its database.
+// (a feed, an article page, an error) is not stored here: the page stores what it reads from a
+// feed and from an article page in its database.
 const relayed = (event) =>
   caches.open(IMAGES).then(async (cache) => {
     const stored = await cache.match(event.request);

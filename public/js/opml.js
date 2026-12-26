@@ -46,8 +46,8 @@ const feedOutline = (feed) => {
   return `<outline type="rss" text="${title}" title="${title}" xmlUrl="${escape(feed.address)}"${link}/>`;
 };
 
-// One folder per category that has feeds, in name order, each with its feeds in name order,
-// then the uncategorised feeds. A category without a feed is not in the file.
+// One folder per category that has feeds, then the uncategorised feeds, in the order of
+// model/home.js. A category without a feed is not in the file.
 export const writeOpml = (data) => {
   const { categories, uncategorised } = homeOf(data);
   const folders = categories

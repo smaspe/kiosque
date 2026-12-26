@@ -6,7 +6,9 @@ import { image, stubRelay } from "./relay-stub.js";
 
 // The browser has a `DOMParser`. Node does not have one.
 globalThis.DOMParser = new JSDOM().window.DOMParser;
-const { discoverFeeds, readFeed, siteIcon, textAt } = await import("../public/js/discover.js");
+const { discoverFeeds, readFeed, siteIcon, siteName, textAt } = await import(
+  "../public/js/discover.js"
+);
 
 const fixture = (name) => readFileSync(new URL(`fixtures/${name}.xml`, import.meta.url), "utf8");
 
@@ -169,12 +171,37 @@ test("read a feed: an address that does not answer with a feed gives null", asyn
     assert.equal(await readFeed(`https://www.example.org/${path}`, request), null, path);
 });
 
-test("read a feed: a feed with an empty title gets the host name of its address", async () => {
-  const { request } = stubRelay({ "https://www.example.org/rss.xml": FEED_WITHOUT_TITLE });
+test("read a feed: an empty title stays empty, and the site is not requested", async () => {
+  const { request, requested } = stubRelay({
+    "https://www.example.org/rss.xml": FEED_WITHOUT_TITLE,
+  });
   const feed = await readFeed("https://www.example.org/rss.xml", request);
 
-  assert.equal(feed.title, "www.example.org");
+  assert.equal(feed.title, "");
   assert.equal(feed.items.length, 2);
+  assert.deepEqual(requested, ["https://www.example.org/rss.xml"]);
+});
+
+test("the name of a site: it is the og:site_name of the page at the root of the site", async () => {
+  const { request, requested } = stubRelay({
+    "https://www.example.org/": page('<meta property="og:site_name" content=" The Courier ">'),
+  });
+
+  assert.equal(await siteName("https://www.example.org/rss.xml", request), "The Courier");
+  assert.deepEqual(requested, ["https://www.example.org/"]);
+});
+
+test("the name of a site: a site that does not state its name gives null", async () => {
+  const { request } = stubRelay({
+    "https://www.example.org/": page(),
+    "https://empty.example.org/": page('<meta property="og:site_name" content=" ">'),
+    "https://unreachable.example.org/": new TypeError("fetch failed"),
+  });
+
+  for (const host of ["www", "empty", "unreachable"])
+    assert.equal(await siteName(`https://${host}.example.org/rss.xml`, request), null, host);
+  // A link that is not an address does not have a site.
+  assert.equal(await siteName("/news", request), null);
 });
 
 test("the icon of a site: the page is the root of the site, and its Apple touch icon wins over its plain icon", async () => {

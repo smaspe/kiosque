@@ -61,7 +61,7 @@
     },
     // The screen that opened this one shows the new feeds.
     leave() {
-      location.hash = $store.app.route.from === 'feeds' ? '#/feeds' : '#/';
+      $store.app.goUp($store.app.route.from === 'feeds' ? '#/feeds' : '#/');
     },
     // A file of another kind than OPML leaves the user on this screen, with the error. The
     // field is empty afterwards, so the user can choose the same file again.

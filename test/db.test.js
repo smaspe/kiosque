@@ -13,6 +13,7 @@ import {
   markUnread,
   moveFeed,
   openDatabase,
+  placeFeed,
   readAll,
   readBody,
   removeExpired,
@@ -25,6 +26,7 @@ import {
   setRead,
   setSaved,
 } from "../public/js/db.js";
+import { feedsOf } from "../public/js/model/home.js";
 
 // Each test starts with an empty database.
 let db;
@@ -88,6 +90,7 @@ test("add a feed", async () => {
     link: "https://example.org/",
     logo: "https://example.org/logo.png",
     categoryId: null,
+    position: null,
     failed: false,
   });
   assert.deepEqual(await readAll(db), { categories: [], feeds: [feed], articles: [] });
@@ -410,6 +413,58 @@ test("move a feed to a category and out of it", async () => {
   assert.deepEqual((await readAll(db)).feeds, [feed]);
 });
 
+// The titles of the feeds of a category, in the order that a screen shows.
+const titlesOf = async (categoryId) =>
+  feedsOf((await readAll(db)).feeds, categoryId).map((feed) => feed.title);
+
+test("place a feed in its category and in another one", async () => {
+  const news = await addCategory(db, "News");
+  const add = (title, categoryId) =>
+    addFeed(db, feedAt(`https://example.org/${title}`, { title, categoryId }));
+  const a = await add("a", news.id);
+  await add("b", news.id);
+  const c = await add("c", news.id);
+  const d = await add("d", null);
+
+  await placeFeed(db, c.id, news.id, 0);
+  assert.deepEqual(await titlesOf(news.id), ["c", "a", "b"]);
+
+  await placeFeed(db, c.id, news.id, 2);
+  assert.deepEqual(await titlesOf(news.id), ["a", "b", "c"]);
+
+  await placeFeed(db, d.id, news.id, 1);
+  assert.deepEqual(await titlesOf(news.id), ["a", "d", "b", "c"]);
+  assert.deepEqual(await titlesOf(null), []);
+
+  // A new feed is the last one, and so is a feed that comes back without a place.
+  await add("0", news.id);
+  await moveFeed(db, a.id, null);
+  await moveFeed(db, a.id, news.id);
+  assert.deepEqual(await titlesOf(news.id), ["d", "b", "c", "0", "a"]);
+});
+
+test("place a feed that is removed: the category does not change", async () => {
+  const feed = await addFeed(db, feedAt("https://example.org/1"));
+  const other = await addFeed(db, feedAt("https://example.org/2"));
+  await removeFeed(db, feed.id);
+
+  await placeFeed(db, feed.id, null, 0);
+
+  assert.deepEqual((await readAll(db)).feeds, [other]);
+});
+
+test("the feeds of a deleted category lose their positions, and the undo gives them back", async () => {
+  const news = await addCategory(db, "News");
+  const feed = await addFeed(db, feedAt("https://example.org/1", { categoryId: news.id }));
+  await placeFeed(db, feed.id, news.id, 0);
+
+  const deleted = await deleteCategory(db, news.id);
+  assert.deepEqual((await readAll(db)).feeds, [feed].map((f) => ({ ...f, categoryId: null })));
+
+  await restore(db, deleted);
+  assert.deepEqual((await readAll(db)).feeds, [{ ...feed, position: 0 }]);
+});
+
 test("delete a category: its feeds become uncategorised", async () => {
   const news = await addCategory(db, "News");
   const tech = await addCategory(db, "Tech");
@@ -612,6 +667,7 @@ test("import the feeds of an OPML file: each new name of a category becomes one 
       link: null,
       logo: null,
       categoryId: 1,
+      position: null,
       failed: false,
     },
     {
@@ -621,6 +677,7 @@ test("import the feeds of an OPML file: each new name of a category becomes one 
       link: null,
       logo: null,
       categoryId: 2,
+      position: null,
       failed: false,
     },
     {
@@ -630,6 +687,7 @@ test("import the feeds of an OPML file: each new name of a category becomes one 
       link: null,
       logo: null,
       categoryId: 1,
+      position: null,
       failed: false,
     },
   ]);

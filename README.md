@@ -34,6 +34,7 @@ the original page.
 To add a feed, paste the address of a site or of a feed. Kiosque reads the page for the feeds it
 advertises, then tries the usual feed addresses. When a site has several feeds, you choose one.
 Before you add it, you see its name and its three latest articles, and you pick a category.
+The feeds screen, in Settings, is where you drag a feed to another place or another category.
 
 Settings has the theme (light, dark or the system's), five colour sets, OPML import and export,
 and a backup file. The backup contains the feeds, the categories, the read and saved articles,
@@ -46,12 +47,14 @@ There is no account, no sync and no search. Everything stays in the browser.
 The page cannot read a feed on another site, so a Cloudflare Worker does it:
 `GET /api/fetch?url=…` fetches the address and passes the answer back. It answers only requests
 from the app's own pages. The answer comes with `content-security-policy: sandbox`, so the relay
-cannot serve a page that runs on the app's origin.
+cannot serve a page that runs on the app's origin. A cache in front of the Worker stores each
+answer for as long as the other site's `Cache-Control` allows, and for at least 5 minutes
+(1 hour for a page).
 
 The rest runs in the browser. IndexedDB stores the feeds and the articles. A service worker
-stores the app files and the images. Alpine, Readability, DOMPurify and the two fonts are copied
-into `public/vendor/` by `npm run vendor`, and the page does not load any file from another
-origin.
+stores the app files and the images. Alpine and its Sort plugin, Readability, DOMPurify and the
+two fonts are copied into `public/vendor/` by `npm run vendor`, and the page does not load any
+file from another origin.
 
 `docs/` has the requirements, the design decisions and the build plan.
 

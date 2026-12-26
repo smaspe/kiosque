@@ -9,9 +9,10 @@ const PUBLIC = new URL("../public/", import.meta.url);
 //   through the service worker;
 // - _headers: Cloudflare reads it and does not serve it, and a service worker does not install
 //   when the request for one file of its list fails;
+// - icon-512.png: the browser requests it only when the user installs the app;
 // - a licence file in vendor/: it is for a person who reads the folder.
 const notOfThePage = (path) =>
-  path === "/sw.js" || path === "/_headers" || /\.(LICENSE|OFL)\b/.test(path);
+  ["/sw.js", "/_headers", "/icon-512.png"].includes(path) || /\.(LICENSE|OFL)\b/.test(path);
 
 // The path of each file under public/ that a load of the page reads, as the page requests it.
 // The path of index.html is `/`.

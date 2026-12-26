@@ -35,6 +35,25 @@ test("the categories in name order, each with its feeds in name order, then the 
   assert.deepEqual(groups, [...categories, { id: null, feeds: uncategorised }]);
 });
 
+test("the feeds that have a position are first, then the other feeds in name order", () => {
+  const placed = (id, title, position) => ({ ...feed(id, title, 1), position });
+  const { categories } = homeOf({
+    categories: [{ id: 1, name: "News" }],
+    feeds: [
+      placed(11, "A", null),
+      placed(12, "B", 1),
+      // A record without the field.
+      feed(13, "0", 1),
+      placed(14, "C", 0),
+    ],
+  });
+
+  assert.deepEqual(
+    categories[0].feeds.map(({ title }) => title),
+    ["C", "B", "0", "A"],
+  );
+});
+
 test("the groups do not have the uncategorised group when each feed has a category", () => {
   const { categories, groups } = homeOf({
     categories: [{ id: 1, name: "Tech" }],

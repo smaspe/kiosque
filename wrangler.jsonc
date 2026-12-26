@@ -9,5 +9,11 @@
     "directory": "./public",
     "binding": "ASSETS",
     "run_worker_first": ["/api/*"]
+  },
+
+  // A cache in front of the Worker. A stored answer of the relay goes to the browser without a
+  // run of the Worker. The `Cache-Control` of each answer states how long it is stored.
+  "cache": {
+    "enabled": true
   }
 }

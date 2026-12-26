@@ -1,9 +1,9 @@
-// Puts the files of other projects in public/vendor/: Alpine, Readability, DOMPurify, the
-// fonts, and the licence of each. The page loads these copies, so it does not load any file
-// from another origin.
+// Puts the files of other projects in public/vendor/: Alpine and its Sort plugin, Readability,
+// DOMPurify, the fonts, and the licence of each. The page loads these copies, so it does not
+// load any file from another origin.
 //
-// The package of Alpine does not contain its licence, so this script does not write
-// alpinejs.LICENSE.md.
+// The packages of Alpine and of its Sort plugin do not contain their licence, so this script
+// does not write alpinejs.LICENSE.md, which is the licence of both.
 //
 //   npm run vendor
 
@@ -18,9 +18,12 @@ const versionOf = (name) =>
   JSON.parse(readFileSync(new URL(`${name}/package.json`, MODULES), "utf8")).version;
 
 // The copies of files of node_modules/, as `name of the copy: file`. The file of DOMPurify is
-// an ES module, and the page loads a module from a `.js` file.
+// an ES module, and the page loads a module from a `.js` file. The file of the Sort plugin
+// contains SortableJS.
 const PACKAGES = {
   [`alpinejs-${versionOf("alpinejs")}.js`]: "alpinejs/dist/module.esm.min.js",
+  [`alpinejs-sort-${versionOf("@alpinejs/sort")}.js`]: "@alpinejs/sort/dist/module.esm.min.js",
+  "sortablejs.LICENSE": "sortablejs/LICENSE",
   "readability.LICENSE.md": "@mozilla/readability/LICENSE.md",
   [`dompurify-${versionOf("dompurify")}.js`]: "dompurify/dist/purify.es.mjs",
   "dompurify.LICENSE": "dompurify/LICENSE",

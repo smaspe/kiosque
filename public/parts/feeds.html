@@ -1,6 +1,6 @@
 <!-- The feeds screen. It reads the store `app`: the categories with their feeds. The user makes,
  renames and deletes a category here, and opens the add-feed screen. A feed opens the screen of
- that feed. The browser's own dialogs ask for a name and for a confirmation. The store refuses
+ that feed, and its handle drags it to another place or to another category. The browser's own dialogs ask for a name and for a confirmation. The store refuses
  an empty name, and a dialog that the user cancels gives an empty name. -->
 <header class="header">
   <a class="back" href="#/settings">
@@ -95,31 +95,54 @@
         </template>
       </div>
 
-      <template x-for="feed in group.feeds" :key="feed.id">
-        <a class="row" :href="`#/feeds/${feed.id}`">
-          <!-- The logo is the image of another site, so the page requests it at the relay. -->
-          <template x-if="feed.logo">
-            <img class="logo" :src="$store.app.relayAddress(feed.logo)" alt="" />
-          </template>
-          <template x-if="!feed.logo">
-            <span class="logo" aria-hidden="true" x-text="$store.app.initialsOf(feed.title)"></span>
-          </template>
-          <span class="name" x-text="feed.title"></span>
-          <svg
-            aria-hidden="true"
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M9 5l7 7-7 7" />
-          </svg>
-        </a>
-      </template>
+      <!-- The lists have the same `x-sort:group`, so a feed can go from one to another. -->
+      <div
+        class="feeds"
+        x-sort="$store.app.placeFeed($item, group.id, $position)"
+        x-sort:group="feeds"
+      >
+        <template x-for="feed in group.feeds" :key="feed.id">
+          <div class="row" x-sort:item="feed.id">
+            <span class="handle" x-sort:handle aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="9" cy="6" r="1.6" />
+                <circle cx="15" cy="6" r="1.6" />
+                <circle cx="9" cy="12" r="1.6" />
+                <circle cx="15" cy="12" r="1.6" />
+                <circle cx="9" cy="18" r="1.6" />
+                <circle cx="15" cy="18" r="1.6" />
+              </svg>
+            </span>
+            <a :href="`#/feeds/${feed.id}`">
+              <!-- The logo is the image of another site, so the page requests it at the relay. -->
+              <template x-if="feed.logo">
+                <img class="logo" :src="$store.app.relayAddress(feed.logo)" alt="" />
+              </template>
+              <template x-if="!feed.logo">
+                <span
+                  class="logo"
+                  aria-hidden="true"
+                  x-text="$store.app.initialsOf(feed.title)"
+                ></span>
+              </template>
+              <span class="name" x-text="feed.title"></span>
+              <svg
+                aria-hidden="true"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M9 5l7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+        </template>
+      </div>
     </div>
   </template>
 </main>

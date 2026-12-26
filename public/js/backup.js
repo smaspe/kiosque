@@ -8,12 +8,13 @@
 //     settings: { theme,          "light", "dark", or null to follow the system
 //                 colours },      the name of a colour set, or null for the first set
 //     categories: [name],
-//     feeds: [{ address, title, link, logo, category }],
+//     feeds: [{ address, title, link, logo, category, position }],
 //     articles: [{ feed, feedTitle, itemId, title, link, date, image, read, saved,
 //                  fetchedAt, html, fullHtml }]
 //   }
 //
-// The `category` of a feed is the name of its category, or null. The `feed` of an article is
+// The `category` of a feed is the name of its category, or null. Its `position` is that of db.js:
+// null, or not in the file, for a feed that the user did not place. The `feed` of an article is
 // the address of its feed, or null for a saved article whose feed is removed. The file contains
 // each article that is read or saved. It does not contain an unread article that is not saved:
 // a fetch run brings that article again. Only a saved article has `html` and `fullHtml`. An
@@ -35,12 +36,13 @@ export const writeBackup = (
     exportedAt: new Date(exportedAt).toISOString(),
     settings: { theme, colours },
     categories: categories.map((category) => category.name),
-    feeds: feeds.map(({ address, title, link, logo, categoryId }) => ({
+    feeds: feeds.map(({ address, title, link, logo, categoryId, position }) => ({
       address,
       title,
       link,
       logo,
       category: names.get(categoryId) ?? null,
+      position,
     })),
     articles: articles
       .filter((article) => article.read || article.saved)

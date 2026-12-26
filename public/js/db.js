@@ -1,18 +1,21 @@
 // The data of the app, in IndexedDB. An id is a number that IndexedDB generates.
 //
 //   categories  { id, name }
-//   feeds       { id, address, title, link, logo, categoryId, failed }
+//   feeds       { id, address, title, link, logo, categoryId, position, failed }
 //   articles    { id, feedId, feedTitle, itemId, title, link, date, image, read, saved,
 //                 fetchedAt }
 //   bodies      { id, html, fullHtml }
 //
-// The `categoryId` of an uncategorised feed is null. A feed is `failed` when its last fetch did
-// not give a feed. The `itemId` of an article is the id of its item in the feed. The `feedTitle`
+// The `categoryId` of an uncategorised feed is null. The `position` of a feed is its place in
+// its category, and model/home.js sorts by it. A feed that the user did not place has the
+// position null, or does not have the field. A feed is `failed` when its last fetch did not give
+// a feed. The `itemId` of an article is the id of its item in the feed. The `feedTitle`
 // of an article is a copy of the name of its feed, and the `feedId` of a saved article whose
 // feed is removed is null. A body has the id of its article: `html` is the text from the feed,
 // and `fullHtml` is the extracted article, or null. The text is in its own store, so a read of
 // every article does not load every text.
 
+import { feedsOf } from "./model/home.js";
 import { articlesOf } from "./model/list.js";
 
 export const openDatabase = () =>
@@ -96,7 +99,8 @@ export const renameCategory = (db, categoryId, name) =>
     change(categories, categoryId, { name }),
   );
 
-// The feeds of a deleted category become uncategorised. The result is for `restore`.
+// The feeds of a deleted category become uncategorised, without a position. The result is for
+// `restore`.
 export const deleteCategory = (db, categoryId) =>
   transaction(db, ["categories", "feeds"], "readwrite", async (categories, feeds) => {
     const before = {
@@ -104,7 +108,7 @@ export const deleteCategory = (db, categoryId) =>
       feeds: await resultOf(feeds.index("categoryId").getAll(categoryId)),
     };
     categories.delete(categoryId);
-    for (const feed of before.feeds) feeds.put({ ...feed, categoryId: null });
+    for (const feed of before.feeds) feeds.put({ ...feed, categoryId: null, position: null });
     return before;
   });
 
@@ -120,7 +124,7 @@ export const restore = (db, records) =>
 // The result is the new feed, or null when the app already has a feed with this address.
 export const addFeed = (db, { address, title, link, logo, categoryId }) =>
   transaction(db, ["feeds"], "readwrite", async (feeds) => {
-    const feed = { address, title, link, logo, categoryId, failed: false };
+    const feed = { address, title, link, logo, categoryId, position: null, failed: false };
     const id = await add(feeds, feed);
     return id && { ...feed, id };
   });
@@ -150,9 +154,24 @@ export const renameFeed = (db, feedId, title) =>
       articles.put({ ...article, feedTitle: title });
   });
 
-// The category `null` is "uncategorised".
+// The category `null` is "uncategorised". The feed does not have a position in its new category.
 export const moveFeed = (db, feedId, categoryId) =>
-  transaction(db, ["feeds"], "readwrite", (feeds) => change(feeds, feedId, { categoryId }));
+  transaction(db, ["feeds"], "readwrite", (feeds) =>
+    change(feeds, feedId, { categoryId, position: null }),
+  );
+
+// The feed goes to the place `index` of the category, which can be the category that it has.
+// Each feed of that category gets a position, so the category keeps the order that the user
+// sees.
+export const placeFeed = (db, feedId, categoryId, index) =>
+  transaction(db, ["feeds"], "readwrite", async (feeds) => {
+    const stored = await resultOf(feeds.getAll());
+    const placed = stored.find((feed) => feed.id === feedId);
+    if (!placed) return;
+    const order = feedsOf(stored, categoryId).filter((feed) => feed !== placed);
+    order.splice(index, 0, placed);
+    for (const [position, feed] of order.entries()) feeds.put({ ...feed, categoryId, position });
+  });
 
 // The articles of a removed feed are deleted with their text. A saved article stays, with the
 // name of the feed and without a feed. The result is for `restore`.
@@ -301,7 +320,7 @@ const addByName = async (categories, feeds, names, list) => {
   for (const name of names) await categoryId(name);
   const feedIds = new Map((await resultOf(feeds.getAll())).map(({ id, address }) => [address, id]));
   let added = 0;
-  for (const { address, title, link, logo = null, category } of list) {
+  for (const { address, title, link, logo = null, category, position = null } of list) {
     if (feedIds.has(address)) continue;
     const feed = {
       address,
@@ -309,6 +328,7 @@ const addByName = async (categories, feeds, names, list) => {
       link,
       logo,
       categoryId: category ? await categoryId(category) : null,
+      position,
       failed: false,
     };
     feedIds.set(address, await add(feeds, feed));

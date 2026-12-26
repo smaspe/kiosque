@@ -167,6 +167,24 @@ test("a backup, imported into an empty database, gives the same data", async () 
   assert.equal(await backupOf(target), text);
 });
 
+test("a backup keeps the order of the feeds", async () => {
+  const database = await emptyDatabase();
+  await db.addFeed(database, feedAt("a"));
+  const b = await db.addFeed(database, feedAt("b"));
+  await db.placeFeed(database, b.id, null, 0);
+  const target = await emptyDatabase();
+
+  await db.importBackup(target, parseBackup(await backupOf(database)));
+
+  assert.deepEqual(
+    (await db.readAll(target)).feeds.map((feed) => [feed.title, feed.position]),
+    [
+      ["Feed a", 1],
+      ["Feed b", 0],
+    ],
+  );
+});
+
 test("a second import of the same backup does not change anything", async () => {
   const text = await backupOf(await source());
   const target = await emptyDatabase();

@@ -7,9 +7,9 @@
 :root {
   color-scheme: light dark;
   --ground: light-dark(#f5f2ea, #262722);
-  --text: light-dark(#1b1b19, #e8e4d8);
-  --text-secondary: light-dark(#5f5c55, #b3ae9f);
-  --text-read: light-dark(#6f6b63, #a29e91);
+  --text: light-dark(#1b1b19, #f1efe7);
+  --text-secondary: light-dark(#4b4944, #c2bdaf);
+  --text-read: light-dark(#595650, #afab9e);
   --rule: light-dark(#d8d3c6, #3e3f38);
   --rule-strong: light-dark(#1b1b19, #6b6c63);
   --accent: light-dark(#1f5a44, #8ccbae);
@@ -19,14 +19,14 @@
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
 /* The other colour sets. The user chooses one in the settings, and `html` has its name in
-   `data-colours`. Each text colour has a contrast of 4.5 or more against the ground of its
-   set. */
+   `data-colours`. The contrast against the ground of the set is 13 or more for --text, 8 for
+   --text-secondary, 6.5 for --text-read, and 5.9 or more for --accent and --error. */
 /* Presse: cooler paper and the blue of printing ink. */
 :root[data-colours="presse"] {
   --ground: light-dark(#f4f3ee, #23262b);
-  --text: light-dark(#17191d, #e4e6ea);
-  --text-secondary: light-dark(#575b63, #adb2ba);
-  --text-read: light-dark(#6a6e76, #9a9fa8);
+  --text: light-dark(#17191d, #eceef0);
+  --text-secondary: light-dark(#464a51, #b9bdc4);
+  --text-read: light-dark(#54575e, #a6aab3);
   --rule: light-dark(#d5d6d0, #3a3e45);
   --rule-strong: light-dark(#17191d, #666b74);
   --accent: light-dark(#1d4a7a, #93b9e6);
@@ -36,9 +36,9 @@
    like the accent. */
 :root[data-colours="bordeaux"] {
   --ground: light-dark(#f6f1ea, #282423);
-  --text: light-dark(#1d1a18, #eae3da);
-  --text-secondary: light-dark(#615a53, #b6ada2);
-  --text-read: light-dark(#716a62, #a59c92);
+  --text: light-dark(#1d1a18, #f1ece5);
+  --text-secondary: light-dark(#4e4842, #c2baaf);
+  --text-read: light-dark(#5b554f, #b1a89e);
   --rule: light-dark(#dcd3c6, #423c39);
   --rule-strong: light-dark(#1d1a18, #70675f);
   --accent: light-dark(#7a2434, #e3a0a8);
@@ -47,9 +47,9 @@
 /* Ardoise: slate grey paper and a burnt ochre. */
 :root[data-colours="ardoise"] {
   --ground: light-dark(#eef0ee, #242727);
-  --text: light-dark(#1a1c1c, #e2e6e3);
-  --text-secondary: light-dark(#585d5c, #abb1ae);
-  --text-read: light-dark(#666b6a, #999f9c);
+  --text: light-dark(#1a1c1c, #ecefed);
+  --text-secondary: light-dark(#444848, #b9bfbc);
+  --text-read: light-dark(#515655, #a6aca9);
   --rule: light-dark(#d0d4d1, #3b3f3e);
   --rule-strong: light-dark(#1a1c1c, #676c6a);
   --accent: light-dark(#8a4b12, #e2b071);
@@ -58,9 +58,9 @@
 /* Encre: white paper, black ink and an aubergine accent. */
 :root[data-colours="encre"] {
   --ground: light-dark(#fbfaf7, #25252a);
-  --text: light-dark(#111111, #ececec);
-  --text-secondary: light-dark(#555555, #b0b0b3);
-  --text-read: light-dark(#6b6b6b, #9c9ca0);
+  --text: light-dark(#111111, #ededed);
+  --text-secondary: light-dark(#4d4d4d, #bcbcbe);
+  --text-read: light-dark(#5b5b5b, #a9a9ac);
   --rule: light-dark(#dddbd5, #38383b);
   --rule-strong: light-dark(#111111, #68686c);
   --accent: light-dark(#4a2f6b, #c3aee6);
@@ -198,7 +198,7 @@ settings-screen {
   background: var(--text);
   color: var(--ground);
   font-family: "Inter", sans-serif;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 500;
 }
 .undo span,
@@ -234,7 +234,7 @@ settings-screen {
   gap: 4px;
   min-height: 44px;
   font-family: "Inter", sans-serif;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 500;
 }
 /* The line of the title: the title, and an action or a logo beside it. */
@@ -258,7 +258,7 @@ settings-screen {
 .label,
 .section-heading {
   font-family: "Inter", sans-serif;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -281,7 +281,7 @@ settings-screen {
   gap: 12px;
   min-height: 46px;
   border-bottom: 1px solid var(--rule);
-  font-size: 18px;
+  font-size: 20px;
 }
 .row:last-child { border-bottom: 0; }
 /* The logo of a feed. A feed without a logo shows its initial in an outlined square. */
@@ -299,7 +299,7 @@ span.logo {
   justify-content: center;
   border: 1px solid;
   font-family: "Inter", sans-serif;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
 }
 
@@ -312,7 +312,7 @@ span.logo {
   min-height: 48px;
   border: 1px solid var(--text);
   font-family: "Inter", sans-serif;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
 }
 .button.primary {
@@ -332,7 +332,7 @@ span.logo {
   border: 1px solid var(--accent);
   color: var(--accent);
   font-family: "Inter", sans-serif;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
 }
 
@@ -368,7 +368,7 @@ label > input[type="file"] {
   gap: 6px;
   margin-top: 8px;
   font-family: "Inter", sans-serif;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.5;
   color: var(--text-secondary);
 }
@@ -386,10 +386,14 @@ home-screen .header h1 {
   line-height: 1.05;
   letter-spacing: -0.015em;
 }
-/* The date, and at the right the time of the last fetch run or the progress of the run. */
+/* The date, and at the right the time of the last fetch run or the progress of the run. The
+   text is smaller than a label, so the longest date and the progress stay on one line in a
+   window of 360 px. */
 home-screen .dateline {
   display: flex;
   justify-content: space-between;
+  font-size: 12px;
+  letter-spacing: 0.04em;
   color: var(--text-secondary);
 }
 home-screen [role="status"] { color: var(--accent); }
@@ -408,7 +412,7 @@ home-screen [role="progressbar"] div {
 /* "All unread" and "Saved" are larger than the row of a feed. */
 home-screen .lists .row {
   min-height: 52px;
-  font-size: 21px;
+  font-size: 23px;
   font-weight: 600;
 }
 home-screen .name {
@@ -433,24 +437,21 @@ home-screen .saved svg {
 home-screen .row .count {
   flex: none;
   font-family: "Inter", sans-serif;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
   color: var(--accent);
 }
 home-screen .saved .count,
 home-screen .section-heading .count { color: var(--text-secondary); }
 
-/* A feed with unread articles has a medium weight. A feed without one is grey and says "all
-   read". */
+/* A feed without unread articles is grey and says "all read". */
 home-screen .feed { font-weight: 500; }
-home-screen .feed.all-read {
-  color: var(--text-read);
-  font-weight: 400;
-}
+home-screen .feed.all-read { color: var(--text-read); }
 home-screen .note {
   flex: none;
   font-family: "Inter", sans-serif;
-  font-size: 12px;
+  font-size: 14px;
+  font-weight: 400;
 }
 /* A failed fetch has an icon and a text: the colour alone does not give the information. */
 home-screen .failed {
@@ -459,7 +460,7 @@ home-screen .failed {
   align-items: center;
   gap: 5px;
   font-family: "Inter", sans-serif;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--error);
 }
@@ -475,7 +476,7 @@ home-screen h2 {
 }
 home-screen .lede {
   margin: 0 0 24px;
-  font-size: 19px;
+  font-size: 21px;
   font-style: italic;
   line-height: 1.45;
   color: var(--text-secondary);
@@ -484,7 +485,7 @@ home-screen .button + .button { margin-top: 12px; }
 home-screen .hint {
   margin: 16px 0 0;
   font-family: "Inter", sans-serif;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.5;
   color: var(--text-secondary);
 }
@@ -499,7 +500,7 @@ home-screen footer {
   border-top: 1px solid var(--rule-strong);
   background: var(--ground);
   font-family: "Inter", sans-serif;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 500;
 }
 home-screen footer > * {
@@ -522,7 +523,7 @@ articles-screen .tabs {
   margin-top: 4px;
   border-bottom: 1px solid var(--rule-strong);
   font-family: "Inter", sans-serif;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
 }
 articles-screen .tabs button {
@@ -542,7 +543,7 @@ articles-screen .tabs span { color: var(--accent); }
 
 :is(articles-screen, feed-edit-screen) .empty {
   margin: 12px 0;
-  font-size: 15px;
+  font-size: 17px;
   line-height: 1.4;
   color: var(--text-secondary);
 }
@@ -576,7 +577,7 @@ articles-screen .row::after {
   align-items: center;
   visibility: hidden;
   font-family: "Inter", sans-serif;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -666,7 +667,7 @@ articles-screen .saved-mark {
 }
 articles-screen .title {
   margin-top: 6px;
-  font-size: 19px;
+  font-size: 21px;
   font-weight: 600;
   line-height: 1.22;
 }
@@ -676,12 +677,14 @@ articles-screen .thumbnail {
   height: 72px;
   object-fit: cover;
 }
-/* A read article is grey and has a regular weight. Its thumbnail is dimmed. */
+/* A read article is grey, and its thumbnail is dimmed. The weight of its text is that of an
+   unread article: another weight can change where a line ends, and so the height of the row. */
 articles-screen .read { color: var(--text-read); }
-articles-screen .read .label { font-weight: 500; }
 articles-screen .read .feed-name,
 articles-screen .read .age { color: inherit; }
-articles-screen .read .title { font-weight: 400; }
+/* The width of the dot and of its gap: the name of the feed has the same room as in an unread
+   row, so it takes the same number of lines. */
+articles-screen .read .age { margin-right: 15px; }
 articles-screen .read .thumbnail { opacity: 0.7; }
 
 /* The reader screen. */
@@ -706,7 +709,7 @@ reader-screen .read-state {
   min-height: 44px;
   padding: 0 10px;
   font-family: "Inter", sans-serif;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 500;
   white-space: nowrap;
 }
@@ -722,7 +725,7 @@ reader-screen [aria-pressed="true"] { color: var(--accent); }
 reader-screen [aria-pressed="true"] svg { fill: currentColor; }
 reader-screen .empty {
   margin: 12px 20px;
-  font-size: 15px;
+  font-size: 17px;
   line-height: 1.4;
   color: var(--text-secondary);
 }
@@ -753,7 +756,7 @@ reader-screen .dateline {
   border-top: 1px solid var(--rule-strong);
   border-bottom: 1px solid var(--rule);
   font-family: "Inter", sans-serif;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text-secondary);
 }
 
@@ -770,7 +773,7 @@ reader-screen .notice {
   padding: 14px 16px;
   border: 1px solid var(--error);
   font-family: "Inter", sans-serif;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   line-height: 1.45;
   color: var(--error);
@@ -798,17 +801,17 @@ reader-screen .actions > * {
    or a preformatted text scrolls sideways. */
 reader-screen .text {
   margin-top: 20px;
-  font-size: 18px;
+  font-size: 20px;
   line-height: 1.6;
 }
 reader-screen .text :is(p, ul, ol, dl, blockquote, pre, table) { margin: 0 0 16px; }
 reader-screen .text :is(h1, h2, h3, h4, h5, h6) {
   margin: 28px 0 8px;
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 600;
   line-height: 1.2;
 }
-reader-screen .text :is(h3, h4, h5, h6) { font-size: 19px; }
+reader-screen .text :is(h3, h4, h5, h6) { font-size: 21px; }
 reader-screen .text a {
   color: var(--accent);
   text-decoration: underline;
@@ -826,7 +829,7 @@ reader-screen .text figure img {
 reader-screen .text figcaption {
   margin-top: 8px;
   font-family: "Inter", sans-serif;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.4;
   color: var(--text-secondary);
 }
@@ -847,7 +850,7 @@ reader-screen .text table {
   display: block;
   border-collapse: collapse;
   font-family: "Inter", sans-serif;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.4;
 }
 reader-screen .text :is(th, td) {
@@ -856,7 +859,7 @@ reader-screen .text :is(th, td) {
   text-align: left;
   vertical-align: top;
 }
-reader-screen .text :is(pre, code) { font-size: 14px; }
+reader-screen .text :is(pre, code) { font-size: 16px; }
 /* The mark at the end of the text. */
 reader-screen .end {
   width: 8px;
@@ -878,7 +881,7 @@ reader-screen footer a {
   gap: 12px;
   min-height: 56px;
   margin-top: 4px;
-  font-size: 19px;
+  font-size: 21px;
   font-weight: 600;
   line-height: 1.22;
 }
@@ -893,7 +896,7 @@ add-feed-screen :is(form, .step) { display: contents; }
 feed-edit-screen .field-label {
   margin: 20px 0 6px;
   font-family: "Inter", sans-serif;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 500;
   color: var(--text-secondary);
 }
@@ -906,7 +909,7 @@ feed-edit-screen .field-label {
   background: transparent;
   color: var(--text);
   font-family: inherit;
-  font-size: 18px;
+  font-size: 20px;
 }
 /* The list of a select has the background of the select, so the select has the ground. */
 :is(add-feed-screen, feed-edit-screen) select {
@@ -918,7 +921,7 @@ add-feed-screen .step .button { margin-top: 16px; }
 /* A sentence that says what the user does next. */
 add-feed-screen p {
   margin: 16px 0 0;
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1.45;
   color: var(--text-secondary);
 }
@@ -939,7 +942,7 @@ add-feed-screen label.row {
   margin: 0;
   border-bottom: 0;
   font-family: inherit;
-  font-size: 18px;
+  font-size: 20px;
   font-weight: inherit;
   color: inherit;
 }
@@ -951,7 +954,7 @@ add-feed-screen .problem {
   display: flex;
   gap: 10px;
   margin: 12px 0 4px;
-  font-size: 19px;
+  font-size: 21px;
   font-weight: 600;
   line-height: 1.25;
   color: var(--error);
@@ -986,7 +989,7 @@ add-feed-screen .address {
   display: block;
   margin-top: 2px;
   font-family: "Inter", sans-serif;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text-secondary);
   overflow-wrap: anywhere;
 }
@@ -1012,7 +1015,7 @@ add-feed-screen .feed {
 }
 add-feed-screen .feed > div { min-width: 0; }
 add-feed-screen .feed .name {
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 600;
   line-height: 1.2;
 }
@@ -1021,12 +1024,12 @@ add-feed-screen .feed .name {
   width: 40px;
   height: 40px;
   border-radius: 4px;
-  font-size: 15px;
+  font-size: 17px;
 }
 add-feed-screen .latest div {
   padding: 9px 0;
   border-bottom: 1px solid var(--rule);
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1.3;
   color: var(--text-secondary);
 }
@@ -1051,15 +1054,36 @@ feeds-screen .category button {
   padding-left: 16px;
   color: var(--accent);
   font-family: "Inter", sans-serif;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
 }
-/* The row of a feed: its logo, its name, and a chevron at the right. The initial of a feed
-   without a logo is grey. */
-feeds-screen .row {
+/* The feeds of a category. An empty category has the height of one row, so a feed can be dropped
+   there. */
+feeds-screen .feeds { min-height: 46px; }
+/* The row of a feed: its handle, then a link with its logo, its name, and a chevron at the
+   right. The initial of a feed without a logo is grey. */
+feeds-screen .row { font-weight: 500; }
+feeds-screen .feeds .row { gap: 0; }
+feeds-screen .row a {
+  flex: 1;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
   gap: 10px;
-  font-weight: 500;
 }
+/* The dots are at the side of the content. A finger on the handle drags the row and does not
+   scroll the page. */
+feeds-screen .handle {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  width: 36px;
+  margin-left: -4px;
+  cursor: grab;
+  touch-action: none;
+}
+/* The copy of the row that moves with a finger is over the other rows. */
+feeds-screen .sortable-drag { background: var(--ground); }
 feeds-screen .name { flex: 1; }
 feeds-screen span.logo { color: var(--text-read); }
 feeds-screen .row svg {
@@ -1083,7 +1107,7 @@ feed-edit-screen .address {
   padding-bottom: 16px;
   border-bottom: 1px solid var(--rule);
   font-family: "Inter", sans-serif;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
@@ -1116,20 +1140,20 @@ settings-screen .theme {
   justify-content: space-between;
   align-items: center;
   min-height: 60px;
-  font-size: 18px;
+  font-size: 20px;
 }
 settings-screen [role="group"] {
   display: flex;
   border: 1px solid var(--text);
   font-family: "Inter", sans-serif;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
 }
 settings-screen [role="group"] button {
   min-width: 60px;
   min-height: 44px;
 }
-settings-screen [role="group"] button:first-of-type { min-width: 66px; }
+settings-screen [role="group"] button:first-of-type { min-width: 76px; }
 settings-screen [aria-pressed="true"] {
   background: var(--text);
   color: var(--ground);
@@ -1144,13 +1168,13 @@ settings-screen select {
   background: var(--ground);
   color: var(--text);
   font-family: "Inter", sans-serif;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
 }
 settings-screen .note {
   margin: 8px 0 0;
   font-family: "Inter", sans-serif;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.5;
   color: var(--text-secondary);
 }
@@ -1174,7 +1198,7 @@ settings-screen .note {
   }
   home-screen .lists .row {
     min-height: 56px;
-    font-size: 22px;
+    font-size: 24px;
   }
   home-screen footer { margin: 0 var(--side); }
   home-screen footer > * { min-height: 64px; }
@@ -1186,7 +1210,7 @@ settings-screen .note {
     padding: 16px 0;
   }
   articles-screen .title {
-    font-size: 22px;
+    font-size: 24px;
     line-height: 1.2;
   }
   articles-screen .thumbnail {
@@ -1209,21 +1233,21 @@ settings-screen .note {
   }
   reader-screen .text {
     margin-top: 24px;
-    font-size: 19px;
+    font-size: 21px;
   }
   reader-screen .text :is(p, ul, ol, dl, blockquote, pre, table) { margin-bottom: 18px; }
   reader-screen .text :is(h1, h2, h3, h4, h5, h6) {
     margin-top: 30px;
-    font-size: 24px;
+    font-size: 26px;
   }
-  reader-screen .text :is(h3, h4, h5, h6) { font-size: 20px; }
+  reader-screen .text :is(h3, h4, h5, h6) { font-size: 22px; }
   reader-screen .text figure { margin: 24px 0; }
   reader-screen footer {
     margin: 0 var(--side);
     padding: 16px 0 24px;
   }
   reader-screen footer a {
-    font-size: 22px;
+    font-size: 24px;
     line-height: 1.2;
   }
 }
@@ -1251,14 +1275,14 @@ settings-screen .note {
   }
   reader-screen .text {
     margin-top: 28px;
-    font-size: 20px;
+    font-size: 22px;
   }
   reader-screen .text :is(p, ul, ol, dl, blockquote, pre, table) { margin-bottom: 20px; }
   reader-screen .text :is(h1, h2, h3, h4, h5, h6) {
     margin-top: 32px;
-    font-size: 26px;
+    font-size: 28px;
   }
-  reader-screen .text :is(h3, h4, h5, h6) { font-size: 21px; }
+  reader-screen .text :is(h3, h4, h5, h6) { font-size: 23px; }
   reader-screen .text figure { margin: 28px 0; }
   reader-screen footer { padding-bottom: 32px; }
 }

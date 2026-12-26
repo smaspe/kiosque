@@ -37,12 +37,12 @@
       await this.$nextTick();
       if (this.id === id) select.value = this.feed.categoryId ?? '';
     },
-    // The feeds screen shows at once: a removed feed does not have a screen.
-    remove() {
+    // The feeds screen shows first: a removed feed does not have a screen.
+    async remove() {
       const { id, feed } = this;
       const question = `Remove the feed “${feed.title}”? Kiosque deletes its articles. Its saved articles stay in “Saved”.`;
       if (!confirm(question)) return;
-      location.hash = '#/feeds';
+      await $store.app.goUp('#/feeds');
       $store.app.removeFeed(id);
     },
   }"

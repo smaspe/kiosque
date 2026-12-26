@@ -1,8 +1,9 @@
 // The name of the file states the version of Alpine, so a new version is a new file.
 import Alpine from "./vendor/alpinejs-3.17.0.js";
+import sort from "./vendor/alpinejs-sort-3.17.0.js";
 import { parseBackup, savedImages, writeBackup } from "./js/backup.js";
 import * as db from "./js/db.js";
-import { discoverFeeds, readFeed, siteIcon } from "./js/discover.js";
+import { discoverFeeds, readFeed, siteIcon, siteName } from "./js/discover.js";
 import { imagesOf } from "./js/extract.js";
 import { fetchFullText, runFetch } from "./js/fetcher.js";
 import { ageOf, clockOf } from "./js/model/age.js";
@@ -10,7 +11,7 @@ import { autoFetchIsDue } from "./js/model/auto-fetch.js";
 import { homeOf } from "./js/model/home.js";
 import { initialsOf } from "./js/model/initials.js";
 import { articlesOf, nextArticle, savedCount, unreadCount } from "./js/model/list.js";
-import { routeOf } from "./js/model/route.js";
+import { routeOf, upEntry } from "./js/model/route.js";
 import { parseOpml, writeOpml } from "./js/opml.js";
 import { defineParts } from "./js/parts.js";
 import { relayAddress, remoteAddress } from "./js/relay.js";
@@ -218,6 +219,12 @@ Alpine.store("app", {
     await this.load();
   },
 
+  // The end of a drag on the feeds screen: the feed goes to the place `index` of the category.
+  async placeFeed(feedId, categoryId, index) {
+    await db.placeFeed(database, idOf(feedId), idOf(categoryId), index);
+    await this.load();
+  },
+
   // The result is the category with this name, new or stored, or null when the name is empty.
   async addCategory(name) {
     name = name.trim();
@@ -348,10 +355,26 @@ Alpine.store("app", {
   },
 
   // The feed at an address, with its `address` and its `items`, or null. Its `logo` is the icon
-  // of its site, or null.
+  // of its site, or null. A feed without a title gets the name of its site as its title, else
+  // the host name of its address.
   async readFeed(address) {
     const feed = await readFeed(address, request);
-    return feed && { ...feed, logo: await siteIcon(feed.link ?? address, request) };
+    if (!feed) return null;
+    const site = feed.link ?? address;
+    const title = feed.title || (await siteName(site, request)) || new URL(address).hostname;
+    return { ...feed, title, logo: await siteIcon(site, request) };
+  },
+
+  // The way up goes back in the history, so the Back button of the device does not return to the
+  // screens below. A page that opened on a lower screen does not have the upper one in its
+  // history: the upper screen then takes the place of the current one. The promise ends when the
+  // address has changed.
+  goUp(hash) {
+    const entry = upEntry(navigation.entries(), navigation.currentEntry.index, hash);
+    const change = entry
+      ? navigation.traverseTo(entry.key)
+      : navigation.navigate(hash, { history: "replace" });
+    return change.finished;
   },
 
   // The choice applies at once and is stored. kiosque.css reads the attribute of `html`.
@@ -491,5 +514,23 @@ addEventListener("hashchange", async () => {
   scrollTo(0, from === "reader" && app.route.screen === "articles" ? listPosition : 0);
 });
 
+// The link at the top of a screen is the way up. With a key such as Ctrl, the browser opens the
+// link in another tab.
+document.addEventListener("click", (event) => {
+  const link = event.target.closest("a.back");
+  if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  event.preventDefault();
+  app.goUp(link.hash);
+});
+
+// A drag with a finger moves a copy of the row (`sortable-drag`), and the browser reports it to
+// Alpine as a new element. The copy is a drawing of the row: it is not an item of a list, and
+// Alpine must not run its markup, which needs the feed of the row.
+Alpine.plugin(sort);
+Alpine.interceptInit((el, skipChildren) => {
+  if (!el.classList.contains("sortable-drag")) return;
+  el.removeAttribute("x-sort:item");
+  skipChildren();
+});
 Alpine.start();
 Alpine.nextTick(showTitle);

@@ -1,6 +1,29 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { routeOf } from "../public/js/model/route.js";
+import { routeOf, upEntry } from "../public/js/model/route.js";
+
+const entriesOf = (...hashes) =>
+  hashes.map((hash) => ({ url: `https://kiosque.example/${hash}` }));
+
+test("the way up goes back over the articles that the user read one after the other", () => {
+  const entries = entriesOf("", "#/list/all", "#/article/1", "#/article/2", "#/article/3");
+  assert.equal(upEntry(entries, 4, "#/list/all"), entries[1]);
+});
+
+test("the way up to the home screen finds the first page of the app", () => {
+  const entries = entriesOf("", "#/list/all");
+  assert.equal(upEntry(entries, 1, "#/"), entries[0]);
+});
+
+test("the way up goes to the last visit of a screen", () => {
+  const entries = entriesOf("#/feeds", "#/feeds/1", "#/feeds", "#/feeds/2");
+  assert.equal(upEntry(entries, 3, "#/feeds"), entries[2]);
+});
+
+test("the way up does not go forward, and does not find a screen that the user did not see", () => {
+  const entries = entriesOf("#/article/1", "#/list/all");
+  assert.equal(upEntry(entries, 0, "#/list/all"), undefined);
+});
 
 test("the home screen", () => {
   assert.deepEqual(routeOf("#/"), { screen: "home" });

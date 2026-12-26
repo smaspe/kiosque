@@ -1,6 +1,7 @@
 // What the user types in "Add a feed" becomes the feeds that the app can add, and the site of a
-// feed gives its icon. `request` is an argument of each function: it requests an address of the
-// app's own site and gives the answer. Each remote address is requested at the relay.
+// feed gives its name and its icon. `request` is an argument of each function: it requests an
+// address of the app's own site and gives the answer. Each remote address is requested at the
+// relay.
 
 import { parseFeed } from "./feed.js";
 import { relayAddress } from "./relay.js";
@@ -51,11 +52,10 @@ export const textAt = async (address, request) => {
 const feedIn = (text) => (text ? parseFeed(text) : null);
 
 // The feed at an address, as `parseFeed` returns it, with its `address`. The result is null
-// when the address does not answer with a feed. A feed without a title gets the host name of
-// its address as its title.
+// when the address does not answer with a feed.
 export const readFeed = async (address, request) => {
   const feed = feedIn(await textAt(address, request));
-  return feed && { ...feed, address, title: feed.title || new URL(address).hostname };
+  return feed && { ...feed, address };
 };
 
 // The feeds at the address of a site or of a feed: an array of `{ address, title }`. An input
@@ -94,6 +94,18 @@ export const discoverFeeds = async (input, request) => {
   return [];
 };
 
+// The page at an address. A page that does not answer is an empty page.
+const pageAt = async (address, request) =>
+  new DOMParser().parseFromString((await textAt(address, request)) ?? "", "text/html");
+
+// The name of the site of `link`, or null: the `og:site_name` of the page at the root of the
+// origin of `link`. A `link` that is not an address does not have a site.
+export const siteName = async (link, request) => {
+  if (!URL.canParse("/", link)) return null;
+  const page = await pageAt(new URL("/", link).href, request);
+  return page.querySelector('meta[property="og:site_name"]')?.content.trim() || null;
+};
+
 // The size that a `link` declares in `sizes`: its largest width, and `any` is larger than each
 // width. A `link` without `sizes` declares 0.
 const sizeOf = (link) =>
@@ -125,7 +137,7 @@ const largest = (page, selector) => {
 export const siteIcon = async (link, request) => {
   if (!URL.canParse("/", link)) return null;
   const root = new URL("/", link).href;
-  const page = new DOMParser().parseFromString((await textAt(root, request)) ?? "", "text/html");
+  const page = await pageAt(root, request);
   for (const href of [largest(page, TOUCH_ICONS), largest(page, ICONS), "/favicon.ico"]) {
     if (!href || !URL.canParse(href, root)) continue;
     const address = new URL(href, root).href;
