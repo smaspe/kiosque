@@ -11,7 +11,7 @@ import { autoFetchIsDue } from "./js/model/auto-fetch.js";
 import { homeOf } from "./js/model/home.js";
 import { initialsOf } from "./js/model/initials.js";
 import { articlesOf, nextArticle, savedCount, unreadCount } from "./js/model/list.js";
-import { routeOf, upEntry } from "./js/model/route.js";
+import { backShowsBlankPage, routeOf, upEntry } from "./js/model/route.js";
 import { parseOpml, writeOpml } from "./js/opml.js";
 import { defineParts } from "./js/parts.js";
 import { relayAddress, remoteAddress } from "./js/relay.js";
@@ -522,6 +522,20 @@ document.addEventListener("click", (event) => {
   event.preventDefault();
   app.goUp(link.hash);
 });
+
+// Where Back on the first entry of the history shows a blank page, the app does not let the user
+// stay on that entry: the first tap adds a second entry with the same address, and a return to
+// the first entry goes forward again. So Back on Home stays on Home. The entry waits for a tap,
+// because Back can skip an entry that the user did not touch.
+if (
+  matchMedia("(display-mode: standalone)").matches &&
+  backShowsBlankPage(navigator.userAgent)
+) {
+  const onFirstEntry = () => navigation.currentEntry.index === 0;
+  // The listener takes the tap on the way down, before a link changes the address.
+  document.addEventListener("click", () => onFirstEntry() && history.pushState(null, ""), true);
+  addEventListener("popstate", () => onFirstEntry() && history.forward());
+}
 
 // A drag with a finger moves a copy of the row (`sortable-drag`), and the browser reports it to
 // Alpine as a new element. The copy is a drawing of the row: it is not an item of a list, and

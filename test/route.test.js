@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { routeOf, upEntry } from "../public/js/model/route.js";
+import { backShowsBlankPage, routeOf, upEntry } from "../public/js/model/route.js";
 
 const entriesOf = (...hashes) =>
   hashes.map((hash) => ({ url: `https://kiosque.example/${hash}` }));
@@ -23,6 +23,20 @@ test("the way up goes to the last visit of a screen", () => {
 test("the way up does not go forward, and does not find a screen that the user did not see", () => {
   const entries = entriesOf("#/article/1", "#/list/all");
   assert.equal(upEntry(entries, 0, "#/list/all"), undefined);
+});
+
+test("only Firefox for Android before version 164 shows a blank page on Back", () => {
+  const firefox = (system, version) =>
+    `Mozilla/5.0 (${system}; rv:${version}.0) Gecko/${version}.0 Firefox/${version}.0`;
+  assert.equal(backShowsBlankPage(firefox("Android 16; Mobile", 163)), true);
+  assert.equal(backShowsBlankPage(firefox("Android 16; Mobile", 164)), false);
+  assert.equal(backShowsBlankPage(firefox("X11; Linux x86_64", 163)), false);
+  assert.equal(
+    backShowsBlankPage(
+      "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36",
+    ),
+    false,
+  );
 });
 
 test("the home screen", () => {

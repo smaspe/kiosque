@@ -608,15 +608,32 @@ articles-screen .slot > .row { min-height: 0; }
 articles-screen .slot:not(:last-child) > .row { border-bottom: 1px solid var(--rule); }
 /* The slot of an article that became read stays a short time on the tab "Unread", then it
    closes: the rows under it come up, and the list does not jump. A slot cannot be lower than
-   the padding and the hairline of its row, so they close with it. With "reduce motion", the
-   slot closes at once. */
+   the padding and the hairline of its row, so they close with it. After a swipe, the slot does
+   not wait: it closes while the row continues to the left from where the finger left it. With
+   "reduce motion", the slot closes at once. */
 articles-screen .leaving,
 articles-screen .leaving > .row { animation: 0.25s 0.3s ease-in forwards; }
 articles-screen .leaving {
-  overflow: hidden;
+  overflow-y: clip;
   animation-name: leave;
 }
 articles-screen .leaving > .row { animation-name: leave-row; }
+@media (prefers-reduced-motion: no-preference) {
+  articles-screen .leaving:has(> [data-swiped="read"]),
+  articles-screen .leaving > .row[data-swiped="read"] {
+    animation-duration: 0.2s;
+    animation-delay: 0s;
+    animation-timing-function: ease-out;
+  }
+  articles-screen .leaving > .row[data-swiped="read"] { animation-name: leave-row, swipe-out; }
+  /* The article is read now, so the name of its next change is "Unread". The row keeps the name
+     of the change that the swipe made. */
+  articles-screen .leaving > .row[data-swiped="read"]::after {
+    content: "Read";
+    visibility: visible;
+    color: var(--accent);
+  }
+}
 @keyframes leave {
   to {
     grid-template-rows: 0fr;
@@ -628,6 +645,10 @@ articles-screen .leaving > .row { animation-name: leave-row; }
     padding-block: 0;
     border-bottom-width: 0;
   }
+}
+@keyframes swipe-out {
+  from { transform: translateX(var(--swiped)); }
+  to { transform: translateX(-100%); }
 }
 @media (prefers-reduced-motion: reduce) {
   articles-screen .leaving,

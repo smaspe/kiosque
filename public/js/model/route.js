@@ -31,3 +31,10 @@ export const routeOf = (hash) => {
 // shows the home screen.
 export const upEntry = (entries, index, hash) =>
   entries.slice(0, index).findLast((entry) => (new URL(entry.url).hash || "#/") === hash);
+
+// In an installed app, Firefox for Android before version 164 shows a blank page when the user
+// presses Back on the first entry of the history. Every other browser closes the app.
+// TODO(https://bugzilla.mozilla.org/show_bug.cgi?id=2079243): remove this function and the code
+// in app.js that uses it when Firefox 164 is out.
+export const backShowsBlankPage = (userAgent) =>
+  Number(/Android.*Firefox\/(\d+)/.exec(userAgent)?.[1]) < 164;
