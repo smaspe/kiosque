@@ -87,8 +87,8 @@ Alpine.store("app", {
   // filter. The reader screen keeps them: "next article" is the next article of that list.
   list: { kind: "all", id: null },
   unreadOnly: true,
-  // The tab "Unread" still shows an article that became read while the list was open, until
-  // the row has left the screen (kiosque.css): the id of each such article is a key.
+  // The tab "Unread" still shows an article that became read in the reader screen, until the
+  // row has left the list (kiosque.css): the id of each such article is a key.
   kept: {},
   // The last action that the user can undo, `{ text, run }`, or null. `text` says what the
   // action did, and `run` undoes it in the database.
@@ -265,10 +265,13 @@ Alpine.store("app", {
 
   // A swipe on a row of the article list: `action` is "read" or "save", and it changes that
   // state of the article. The page offers the undo of a change that can take the row out of
-  // the list: the article becomes read, or it is not saved any more.
+  // the list: the article becomes read, or it is not saved any more. The tab "Unread" does not
+  // keep an article that becomes read here: its row has already left the list.
   async swipeRow({ id, read, saved }, action) {
     if (action === "read") {
-      await this.setRead(id, !read);
+      await db.setRead(database, id, !read);
+      await this.load();
+      delete this.kept[id];
       if (!read) this.offerUndo("Marked as read", () => db.setRead(database, id, false));
     } else {
       const deleted = await this.setSaved(id, !saved);

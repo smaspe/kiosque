@@ -6,14 +6,16 @@ import { swipeOf } from "./model/swipe.js";
 const TAP_DISTANCE = 10;
 
 // A finger that moves on `element` to the left or to the right moves the element with it.
-// When the finger leaves the screen after a swipe, `act` gets "read" or "save". The element
-// stays where the finger left it until the promise of `act` ends, then it returns to its place.
+// When the finger leaves the screen after a swipe, `act` gets "read" or "save", and the element
+// returns to its place. The styles can instead move the element out of the list, with the
+// animation `swipe-out`. `act` then waits for its end: the page draws the list again after a
+// change, and with many articles this stops the animation or delays its start.
 //
 // kiosque.css gives the element `touch-action: pan-y`: a vertical movement scrolls the page,
 // and the browser then cancels the pointer. The styles read three values of the element: the
 // distance in `--swipe`, `data-swiping` while a finger moves the element, and the meaning of
-// the movement in `data-swipe`. Until the next touch, `--swiped` and `data-swiped` keep the
-// distance and the meaning of the last swipe: a row that leaves the list starts from there.
+// the movement in `data-swipe`. An element that moves out keeps the first and the last one until
+// the promise of `act` ends.
 //
 // A mouse does not swipe: a movement of a mouse on a row selects text or drags the link.
 export const swipeable = (element, act) => {
@@ -30,7 +32,6 @@ export const swipeable = (element, act) => {
 
   element.addEventListener("pointerdown", (event) => {
     distance = 0;
-    delete element.dataset.swiped;
     if (event.pointerType === "mouse" || !event.isPrimary) return;
     start = event.clientX;
   });
@@ -46,12 +47,17 @@ export const swipeable = (element, act) => {
   element.addEventListener("pointerup", async () => {
     if (start === null) return;
     start = null;
+    delete element.dataset.swiping;
     const action = swipeOf(distance);
-    if (action) {
-      element.style.setProperty("--swiped", `${distance}px`);
-      element.dataset.swiped = action;
-      await act(action);
+    const out = element.getAnimations().find((other) => other.animationName === "swipe-out");
+    if (!out) {
+      end();
+      if (action) act(action);
+      return;
     }
+    // The promise fails when the page leaves the screen before the end of the animation.
+    await out.finished.catch(() => {});
+    await act(action);
     end();
   });
   element.addEventListener("pointercancel", end);

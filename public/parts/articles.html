@@ -70,7 +70,7 @@
   </div>
 </header>
 
-<main class="content">
+<main class="content" :class="{ 'unread-only': $store.app.unreadOnly }">
   <p
     class="empty"
     x-show="!$store.app.listArticles.length"
